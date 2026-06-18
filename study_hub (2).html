@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Studies — Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1014; --panel:#161b22; --panel2:#1d242e; --border:#2a3340; --border2:#3a4350;
+    --ink:#eef2f6; --muted:#8b97a6; --muted2:#5c6675;
+    --live:#e8332f; --amber:#f5a623; --signal:#39d98a; --pop:#8a6dff;
+    --card:#f7f5ef; --cink:#191c21; --cink2:#4b5560;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:radial-gradient(1100px 560px at 50% -12%, #18202b 0%, transparent 60%), var(--bg);
+    color:var(--ink); font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; min-height:100vh}
+  .wrap{max-width:780px; margin:0 auto; padding:18px 16px 70px; position:relative}
+  button{font-family:inherit; cursor:pointer}
+  button:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
+  a{color:var(--signal)}
+
+  .bar{display:flex; align-items:center; gap:10px; margin-bottom:18px}
+  .live{display:flex; align-items:center; gap:7px; font-family:'Oswald'; letter-spacing:.12em; font-weight:600;
+    font-size:12px; background:var(--live); padding:5px 9px 4px; border-radius:3px}
+  .live .dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .brand{font-family:'Oswald'; font-weight:600; font-size:18px; letter-spacing:.04em; text-transform:uppercase}
+  .brand small{color:var(--muted); font-weight:400; letter-spacing:.18em; font-size:11px; display:block; margin-top:1px}
+  .back{margin-left:auto; background:none; border:1px solid var(--border); color:var(--muted);
+    font-family:'Oswald'; letter-spacing:.06em; text-transform:uppercase; font-size:12px; padding:8px 13px; border-radius:8px}
+  .back:hover{color:var(--ink); border-color:var(--border2)}
+
+  /* ===== HOME ===== */
+  .hero{font-family:'Oswald'; font-weight:700; line-height:.96; text-transform:uppercase; font-size:clamp(32px,8vw,58px); margin:4px 0 6px}
+  .hero .red{color:var(--live)}
+  .lede{color:var(--muted); font-size:15px; line-height:1.55; max-width:54ch; margin:0 0 24px}
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .tile{text-align:left; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px;
+    transition:.16s; position:relative; overflow:hidden}
+  .tile:hover{transform:translateY(-2px); border-color:var(--border2); background:var(--panel2)}
+  .tile .ic{font-size:26px}
+  .tile h3{font-family:'Oswald'; font-weight:600; text-transform:uppercase; letter-spacing:.03em; font-size:18px; margin:10px 0 4px}
+  .tile p{color:var(--muted); font-size:13px; line-height:1.45; margin:0}
+  .tile .tag{position:absolute; top:14px; right:14px; font-family:'Oswald'; font-size:11px; letter-spacing:.08em;
+    color:var(--bg); background:var(--amber); padding:3px 8px; border-radius:20px}
+  .tile.x{background:linear-gradient(135deg, #2a1410, #161b22); border-color:#4a2520}
+  .tile.x .tag{background:var(--live); color:#fff}
+  @media(max-width:560px){.tiles{grid-template-columns:1fr}}
+
+  /* ===== generic sub-tabs ===== */
+  .controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px}
+  .tabs{display:flex; background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:3px; gap:2px}
+  .stab{font-family:'Oswald'; letter-spacing:.05em; text-transform:uppercase; font-size:13px; font-weight:500;
+    color:var(--muted); background:none; border:none; padding:8px 13px; border-radius:6px; transition:.15s}
+  .stab:hover{color:var(--ink)} .stab.on{background:var(--live); color:#fff}
+  select{font-family:'Inter'; font-size:13px; color:var(--ink); background:var(--panel); border:1px solid var(--border);
+    border-radius:8px; padding:9px 12px; appearance:none; padding-right:30px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b97a6' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 10px center}
+  .count{font-size:12px; color:var(--muted); margin-left:auto; font-variant-numeric:tabular-nums}
+  .ticker{height:4px; background:var(--panel); border-radius:3px; overflow:hidden; margin-bottom:18px}
+  .ticker i{display:block; height:100%; background:linear-gradient(90deg,var(--amber),var(--signal)); width:0; transition:.3s}
+
+  /* ===== FLASHCARD ===== */
+  .stage{perspective:1600px; margin-bottom:16px}
+  .card{position:relative; width:100%; min-height:300px; cursor:pointer; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .card.flip{transform:rotateY(180deg)}
+  .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--card);
+    color:var(--cink); border-radius:14px; padding:30px 28px; display:flex; flex-direction:column; box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+  .face .lt{display:inline-flex; align-self:flex-start; gap:8px; align-items:center; background:var(--cink); color:#fff;
+    font-family:'Oswald'; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:4px 9px; border-radius:3px}
+  .face .lt .u{color:var(--amber)}
+  .term{font-family:'Oswald'; font-weight:600; font-size:clamp(26px,6.5vw,42px); line-height:1.05; margin:auto 0 8px; text-transform:none}
+  .pos{font-size:13px; color:var(--cink2); font-style:italic; margin-bottom:8px}
+  .hint{font-size:12px; letter-spacing:.05em; color:var(--cink2); text-transform:uppercase; margin-top:auto; font-family:'Oswald'}
+  .back2{transform:rotateY(180deg); justify-content:flex-start}
+  .back2 .def{font-size:clamp(16px,3.4vw,20px); line-height:1.5; margin:18px 0 auto; color:#23282f}
+  .back2 .bterm{font-family:'Oswald'; font-weight:600; font-size:20px; margin-top:6px}
+  .deck-nav{display:flex; gap:10px}
+  .btn{font-family:'Oswald'; letter-spacing:.06em; text-transform:uppercase; font-weight:500; font-size:14px;
+    border:1px solid var(--border2); background:var(--panel); color:var(--ink); border-radius:9px; padding:13px 10px; transition:.15s; flex:1}
+  .btn:hover{background:var(--panel2); border-color:var(--muted2)}
+  .btn.know{border-color:#1f7a4d; color:var(--signal)} .btn.know:hover{background:rgba(57,217,138,.12)}
+  .btn.again{border-color:#7a3030; color:#ff8d72} .btn.again:hover{background:rgba(232,51,47,.12)}
+  .btn.ghost{flex:0 0 auto; padding:13px 16px; color:var(--muted)}
+
+  /* ===== LIST ===== */
+  .search{width:100%; font-family:'Inter'; font-size:15px; color:var(--ink); background:var(--panel);
+    border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:14px}
+  .search::placeholder{color:var(--muted2)}
+  .row{border-bottom:1px solid var(--border); padding:14px 4px}
+  .row:last-child{border:none}
+  .row .rt{font-family:'Oswald'; font-weight:600; font-size:18px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .row .rt .u{font-size:11px; letter-spacing:.1em; color:#0e1116; background:var(--amber); padding:2px 7px; border-radius:3px; font-weight:600}
+  .row .rt .u.sc{background:var(--signal)}
+  .row .rt .p{font-size:12px; color:var(--muted); font-style:italic; font-family:'Inter'}
+  .row .rd{font-size:14px; line-height:1.5; color:var(--muted); margin-top:5px}
+  .empty{text-align:center; color:var(--muted); padding:50px 20px; font-family:'Oswald'; letter-spacing:.06em}
+
+  /* ===== ARTICLES ===== */
+  .alist{display:grid; gap:10px}
+  .acard{display:flex; align-items:center; gap:14px; text-align:left; background:var(--panel); border:1px solid var(--border);
+    border-radius:13px; padding:16px 18px; transition:.15s; width:100%}
+  .acard:hover{border-color:var(--border2); background:var(--panel2); transform:translateX(2px)}
+  .acard .ai{font-size:24px; flex:0 0 auto}
+  .acard .at{font-family:'Oswald'; font-weight:600; font-size:17px; text-transform:uppercase; letter-spacing:.02em}
+  .acard .as{color:var(--muted); font-size:12.5px; margin-top:2px}
+  .acard .ar{margin-left:auto; color:var(--muted2); font-size:20px}
+  .read h2{font-family:'Oswald'; font-weight:700; text-transform:uppercase; line-height:1.05; font-size:clamp(24px,5.4vw,34px); margin:4px 0 16px}
+  .read .pt{display:flex; gap:13px; padding:13px 0; border-bottom:1px solid var(--border)}
+  .read .pt:last-of-type{border:none}
+  .read .pt .dot{flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--amber); margin-top:7px}
+  .read .pt p{margin:0; font-size:15.5px; line-height:1.55}
+  .read .pt p b{color:var(--ink)}
+  .practice{display:flex; gap:10px; margin-top:22px; flex-wrap:wrap}
+  .practice button{flex:1; min-width:160px; font-family:'Oswald'; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+    font-size:15px; border-radius:11px; padding:15px; border:none}
+  .practice .p1{background:var(--live); color:#fff} .practice .p1:hover{filter:brightness(1.08)}
+  .practice .p2{background:var(--panel); border:1px solid var(--border2); color:var(--ink)} .practice .p2:hover{background:var(--panel2)}
+
+  /* ===== config screens ===== */
+  .field{margin-bottom:18px}
+  .field>label{display:block; font-family:'Oswald'; letter-spacing:.1em; text-transform:uppercase; font-size:12px; color:var(--muted); margin-bottom:8px}
+  .field select{width:100%; font-size:15px; padding:13px 14px}
+  .chips{display:flex; gap:8px; flex-wrap:wrap}
+  .chip{flex:1; min-width:80px; font-family:'Oswald'; letter-spacing:.04em; text-transform:uppercase; font-size:14px;
+    background:var(--panel); border:1px solid var(--border); color:var(--muted); border-radius:10px; padding:12px 8px; transition:.15s}
+  .chip:hover{border-color:var(--border2); color:var(--ink)} .chip.on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .toggle{display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 14px}
+  .toggle .sw{width:42px; height:24px; border-radius:20px; background:var(--border2); position:relative; transition:.18s; flex:0 0 auto}
+  .toggle .sw::after{content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.18s}
+  .toggle.on .sw{background:var(--signal)} .toggle.on .sw::after{left:21px}
+  .toggle .tx{font-size:14px} .toggle .tx b{font-family:'Oswald'; letter-spacing:.04em}
+  .toggle .tx small{display:block; color:var(--muted); font-size:12px}
+  .go{width:100%; font-family:'Oswald'; font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:19px; color:#fff;
+    background:var(--live); border:none; border-radius:12px; padding:17px; margin-top:8px; box-shadow:0 12px 30px -12px var(--live)}
+  .go:hover{filter:brightness(1.08)} .go:active{transform:translateY(1px)}
+
+  /* ===== QUIZ ENGINE ===== */
+  .hud{display:flex; align-items:center; gap:12px; margin-bottom:14px}
+  .stat{font-family:'Oswald'; line-height:1}
+  .stat .n{font-size:26px; font-variant-numeric:tabular-nums}
+  .stat .l{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:3px}
+  .streak{margin-left:auto; display:flex; align-items:center; gap:7px; font-family:'Oswald'; font-size:22px; padding:6px 11px;
+    border-radius:30px; background:var(--panel); border:1px solid var(--border); transition:.2s}
+  .streak.hot{border-color:var(--amber); box-shadow:0 0 0 1px var(--amber), 0 0 22px -4px var(--amber)}
+  .streak .fire{font-size:18px; filter:grayscale(1) opacity(.5); transition:.2s}
+  .streak.hot .fire{filter:none; animation:flick .5s infinite alternate}
+  @keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.18) rotate(4deg)}}
+  .timer{height:5px; background:var(--panel); border-radius:4px; overflow:hidden; margin-bottom:8px}
+  .timer i{display:block; height:100%; background:var(--signal); width:100%}
+  .timer.warn i{background:var(--live)}
+  .prog{display:flex; align-items:center; gap:10px; margin-bottom:18px}
+  .prog .track{flex:1; height:4px; background:var(--panel); border-radius:3px; overflow:hidden}
+  .prog .track i{display:block; height:100%; background:linear-gradient(90deg,var(--amber),var(--signal)); transition:.3s}
+  .prog .cnt{font-family:'Oswald'; font-size:12px; color:var(--muted); letter-spacing:.08em; font-variant-numeric:tabular-nums}
+  .qcard{animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes rise{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+  .tpill{display:inline-block; font-family:'Oswald'; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--bg);
+    background:var(--amber); padding:4px 10px; border-radius:3px; margin-bottom:14px}
+  .q{font-family:'Oswald'; font-weight:500; font-size:clamp(19px,4.4vw,26px); line-height:1.25; margin-bottom:20px}
+  .q .qd{display:block; font-family:'Inter'; font-weight:500; font-size:16px; line-height:1.5; color:var(--ink);
+    background:var(--panel); border-left:3px solid var(--amber); padding:12px 14px; border-radius:0 8px 8px 0; margin-top:10px}
+  .opts{display:grid; gap:10px}
+  .opt{display:flex; gap:13px; align-items:center; text-align:left; background:var(--panel); border:1px solid var(--border);
+    color:var(--ink); border-radius:12px; padding:15px 16px; font-size:15px; line-height:1.35; transition:.12s; width:100%}
+  .opt:hover:not(:disabled){border-color:var(--muted); background:var(--panel2)}
+  .opt:disabled{cursor:default}
+  .opt .key{font-family:'Oswald'; font-weight:600; font-size:13px; width:24px; height:24px; flex:0 0 auto; display:grid;
+    place-items:center; border:1px solid var(--border2); border-radius:6px; color:var(--muted)}
+  .opt.right{border-color:var(--signal); background:rgba(57,217,138,.13)}
+  .opt.right .key{background:var(--signal); color:#06231a; border-color:var(--signal)}
+  .opt.wrong{border-color:var(--live); background:rgba(232,51,47,.12)}
+  .opt.wrong .key{background:var(--live); color:#fff; border-color:var(--live)}
+  .opt.dim{opacity:.5}
+  @keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+  .shake{animation:shake .4s}
+  @keyframes pop{50%{transform:scale(1.02)}} .pop{animation:pop .3s}
+  .feedback{margin-top:16px; border-radius:12px; padding:15px 16px; font-size:14px; line-height:1.5; border:1px solid var(--border); background:var(--panel); animation:rise .3s}
+  .feedback .verdict{font-family:'Oswald'; letter-spacing:.06em; text-transform:uppercase; font-size:14px; margin-bottom:5px}
+  .feedback.ok .verdict{color:var(--signal)} .feedback.no .verdict{color:var(--live)}
+  .feedback .exp{color:var(--muted)} .feedback .exp b{color:var(--ink); font-weight:600}
+  .next{width:100%; margin-top:14px; font-family:'Oswald'; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+    font-size:16px; color:var(--bg); background:var(--ink); border:none; border-radius:11px; padding:15px}
+  .next:hover{filter:brightness(.92)}
+  .quit{background:none; border:none; color:var(--muted2); font-size:12px; margin-top:14px; font-family:'Oswald';
+    letter-spacing:.1em; text-transform:uppercase; display:block}
+  .quit:hover{color:var(--muted)}
+
+  /* ===== RESULTS ===== */
+  .end{text-align:center; animation:rise .4s}
+  .rank{font-family:'Oswald'; font-weight:700; text-transform:uppercase; font-size:clamp(28px,7.5vw,48px); line-height:1; margin:6px 0}
+  .rankline{font-family:'Oswald'; letter-spacing:.16em; text-transform:uppercase; font-size:12px; color:var(--amber); margin-bottom:16px}
+  .scorebig{font-family:'Oswald'; font-weight:700; font-size:58px; line-height:1; color:var(--signal); font-variant-numeric:tabular-nums}
+  .scoresub{color:var(--muted); font-size:13px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:22px; font-family:'Oswald'}
+  .meta{display:flex; justify-content:center; gap:26px; margin-bottom:24px}
+  .meta div{font-family:'Oswald'} .meta .n{font-size:24px} .meta .l{font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:3px}
+  .break{text-align:left; margin:0 auto 24px; max-width:480px}
+  .break h3{font-family:'Oswald'; letter-spacing:.1em; text-transform:uppercase; font-size:12px; color:var(--muted); margin:0 0 10px}
+  .brow{display:flex; align-items:center; gap:10px; margin-bottom:9px; font-size:13px}
+  .brow .nm{width:150px; flex:0 0 auto; color:var(--muted)}
+  .brow .tb{flex:1; height:7px; background:var(--panel); border-radius:4px; overflow:hidden}
+  .brow .tb i{display:block; height:100%; border-radius:4px}
+  .brow .pc{font-family:'Oswald'; font-size:12px; width:38px; text-align:right; font-variant-numeric:tabular-nums}
+  .endbtns{display:flex; gap:10px; flex-wrap:wrap}
+  .endbtns button{flex:1; min-width:140px; font-family:'Oswald'; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+    font-size:15px; border-radius:11px; padding:15px; border:1px solid var(--border2); background:var(--panel); color:var(--ink); transition:.15s}
+  .endbtns button:hover{background:var(--panel2)}
+  .endbtns .primary{background:var(--live); border-color:var(--live); color:#fff} .endbtns .primary:hover{filter:brightness(1.08)}
+  .endbtns .warn{background:var(--amber); border-color:var(--amber); color:#2a1a00}
+
+  .plclue{display:flex; gap:10px; align-items:baseline; font-size:17px; line-height:1.4; margin-bottom:12px}
+  .plclue .lab{font-family:'Oswald'; font-size:11px; letter-spacing:.12em; color:var(--bg); background:var(--amber); padding:3px 8px; border-radius:3px; flex:0 0 auto}
+  .plclue>span:last-child{color:var(--ink); font-weight:500}
+  .clozebox{font-family:'Inter'; font-weight:500; font-size:16px; line-height:1.6; color:var(--ink);
+    background:var(--panel); border-left:3px solid var(--border2); padding:14px 16px; border-radius:0 8px 8px 0; margin-bottom:6px}
+  .blank{display:inline-block; min-width:84px; text-align:center; border-bottom:2px solid var(--amber);
+    color:var(--amber); font-weight:600; letter-spacing:.1em; margin:0 3px; font-family:'Oswald'}
+  .tinput{width:100%; font-family:'Oswald'; font-weight:600; font-size:22px; letter-spacing:.01em; text-align:center;
+    color:var(--ink); background:var(--panel); border:2px solid var(--border2); border-radius:12px; padding:15px; margin-top:8px}
+  .tinput::placeholder{font-family:'Inter'; font-weight:400; font-size:15px; letter-spacing:0; color:var(--muted2)}
+  .tinput:focus{outline:none; border-color:var(--amber)}
+  .tinput.ok{border-color:var(--signal); color:var(--signal)} .tinput.no{border-color:var(--live)}
+
+  .profile{display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:14px}
+  .profile .who{font-size:18px}
+  .uname{flex:1; min-width:130px; font-size:14px; color:var(--ink); background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:9px 11px}
+  .uname:focus{outline:none; border-color:var(--amber)}
+  .ubtn{font-family:'Oswald'; letter-spacing:.05em; text-transform:uppercase; font-size:12px; padding:9px 12px; border-radius:8px; border:1px solid var(--border2); background:var(--panel2); color:var(--ink)}
+  .ubtn:hover{background:var(--border)}
+  .warnbtn{color:#ff8d72; border-color:#7a3030}
+  .progress{background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:18px}
+  .progress .big{display:flex; align-items:baseline; gap:8px; font-family:'Oswald'}
+  .progress .big b{font-size:30px} .progress .big span{color:var(--muted); font-size:13px}
+  .pbar{height:8px; background:var(--bg); border-radius:5px; overflow:hidden; margin:10px 0 12px}
+  .pbar i{display:block; height:100%; background:linear-gradient(90deg,var(--amber),var(--signal))}
+  .pstats{display:flex; gap:8px 18px; flex-wrap:wrap; font-size:13px; color:var(--muted)}
+  .pstats b{color:var(--ink); font-family:'Oswald'}
+  .note{font-size:12px; color:var(--muted2); margin-top:12px; line-height:1.5}
+
+  #fx{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50}
+  .confetti{position:absolute; width:9px; height:9px; border-radius:2px; will-change:transform,opacity}
+  @keyframes fall{to{transform:translateY(360px) rotate(540deg); opacity:0}}
+  .scorepop{position:absolute; font-family:'Oswald'; font-weight:700; font-size:22px; color:var(--signal); pointer-events:none; animation:floatUp .9s ease-out forwards}
+  @keyframes floatUp{from{opacity:1; transform:translateY(0)}to{opacity:0; transform:translateY(-40px)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
+  @media(max-width:480px){.meta{gap:18px}.brow .nm{width:110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span class="live"><span class="dot"></span>ON AIR</span>
+    <div class="brand">Media Studies<small>STUDY HUB</small></div>
+    <button class="back" id="homebtn" style="display:none">← Menu</button>
+  </div>
+  <div id="app"></div>
+</div>
+<div id="fx"></div>
+
+<script>
+// ============ DATA ============
+const GLOSS = [
+ {t:"24-hour",p:"adj",u:2,d:"If something is 24-hour, it happens during the entire day and night."},
+ {t:"above the fold",p:"adv",u:12,d:"If a webpage feature is above the fold, it is visible without scrolling down after the page opens."},
+ {t:"Agence France-Presse",p:"n",u:1,d:"A major, corporate news agency from France, and the oldest news agency in the world."},
+ {t:"aggregator",p:"n",u:10,d:"A website or web-based application that collects and presents an assortment of syndicated content."},
+ {t:"air",p:"v",u:8,d:"To air something is to show it on television."},
+ {t:"airwaves",p:"n pl.",u:2,d:"The invisible signals that are used to send and receive radio or television broadcasts."},
+ {t:"Al Jazeera",p:"n",u:1,d:"A major news agency that is based in Qatar."},
+ {t:"allegation",p:"n",u:7,d:"A claim that a person or group of people has done something wrong or illegal."},
+ {t:"alleged",p:"adj",u:13,d:"If something is alleged, it is stated as a possibility, but has not been proven true."},
+ {t:"anchor",p:"n",u:4,d:"A person who coordinates and narrates a news broadcast involving other contributing reporters."},
+ {t:"Associated Press",p:"n",u:1,d:"A major, non-profit news agency that is based in the United States."},
+ {t:"attract",p:"v",u:8,d:"To attract someone is to make him or her more interested in something."},
+ {t:"audio feed",p:"n",u:9,d:"The part of a machine that receives information about audio, including music, speech, and other sounds."},
+ {t:"audio technician",p:"n",u:5,d:"A person who mixes, records, and reproduces sounds."},
+ {t:"banner",p:"n",u:12,d:"An advertisement on a webpage that extends across the top of the page."},
+ {t:"bias",p:"n",u:14,d:"A tendency to treat one person, group, or thing better than another in an unfair way."},
+ {t:"break in",p:"n",u:3,d:"An interruption of a television program to report on recent news that is very important."},
+ {t:"break into",p:"phr. v",u:9,d:"To break into a program is to interrupt it for another program."},
+ {t:"broadcast news",p:"n",u:2,d:"Any news that is presented on television."},
+ {t:"broadcast television network",p:"n",u:2,d:"A group that provides content to be transmitted over the air using radio waves and aired on television stations."},
+ {t:"bulk",p:"adj",u:1,d:"If something is in bulk, it is in very large quantities."},
+ {t:"cable",p:"n",u:2,d:"A method of distributing television content in which tall antennas receive signals, and then cables, or wires, transmit those signals directly to consumers' homes."},
+ {t:"camera angle",p:"n",u:7,d:"The position or direction from which a camera captures a scene."},
+ {t:"career",p:"n",u:15,d:"A job or a series of related jobs that a person spends most of his or her life doing."},
+ {t:"censorship",p:"n",u:1,d:"The act of changing or omitting content from a broadcast or publication because a particular person or group does not want the material to reach the public."},
+ {t:"character generator",p:"n",u:5,d:"A machine that creates text and sometimes graphics to go into a video broadcast, usually used in live broadcasts."},
+ {t:"citizen journalist",p:"n",u:11,d:"A person who writes or broadcasts news independently, such as on social media, but who does not necessarily have any journalistic education or training."},
+ {t:"click",p:"v",u:12,d:"To click something is to select an option on a computer screen or website."},
+ {t:"click tracking",p:"n",u:12,d:"The process of counting the number of people who click on an advertisement online."},
+ {t:"click-through rate",p:"n",u:12,d:"A measurement of how many people click on a particular advertisement on a webpage, compared to how many people visited the page."},
+ {t:"comment",p:"n",u:10,d:"A written response by a viewer of a website that the viewer posts in a specially designated section of the website."},
+ {t:"commentary",p:"n",u:7,d:"The expression of an opinion or personal assessment about an event or situation."},
+ {t:"commercial",p:"n",u:8,d:"An advertisement that is shown on television."},
+ {t:"commercial network",p:"n",u:2,d:"A for-profit television network with the main goal of making money for its owners or shareholders."},
+ {t:"commission",p:"n",u:12,d:"The amount of money that is charged by a website for posting advertisements."},
+ {t:"competition",p:"n",u:9,d:"A person or group of people that someone wants to perform better than."},
+ {t:"complex",p:"adj",u:9,d:"If something is complex, it has many details that are difficult to understand."},
+ {t:"comprehend",p:"v",u:9,d:"To comprehend something is to understand its meaning."},
+ {t:"consolidate",p:"v",u:10,d:"To consolidate several items is to group them together into one unit."},
+ {t:"corporation",p:"n",u:1,d:"A large company with the rights of a single person in which employees or members work towards a particular goal."},
+ {t:"correspondent",p:"n",u:4,d:"A person who reports on news stories outside of the news studio."},
+ {t:"CPC",p:"abbrev",u:12,d:"Cost per click-through: a web advertising pricing model in which rates are charged according to how many clicks an advertisement receives."},
+ {t:"CPM",p:"abbrev",u:12,d:"Cost per 1,000 impressions: a web advertising pricing model in which rates are charged according to how many thousands of people are able to view the advertisement."},
+ {t:"crew",p:"n",u:4,d:"A group of people who are responsible for the set, equipment, and other technical concerns of a television program."},
+ {t:"crisis",p:"n",u:11,d:"A period of time or situation of danger, trouble, or difficulty."},
+ {t:"damage",p:"v",u:13,d:"To damage something is to harm or hurt it."},
+ {t:"daypart",p:"n",u:8,d:"One of several segments that a day is broken into for the purposes of selling advertising spots."},
+ {t:"debate",p:"v",u:3,d:"To discuss something with someone who has an opposing view, usually involving presenting an argument or evidence."},
+ {t:"debunk",p:"v",u:11,d:"To debunk something is to expose it as being false."},
+ {t:"deceive",p:"v",u:7,d:"To deceive someone is to make him or her believe something that is not true."},
+ {t:"dedication",p:"n",u:15,d:"The quality of being willing to spend a lot of time and effort on something."},
+ {t:"defame",p:"v",u:13,d:"To defame someone is to say or do something that creates a negative image of him or her."},
+ {t:"degree",p:"n",u:15,d:"A qualification that a person earns after completing training or a course in college."},
+ {t:"depth",p:"n",u:11,d:"An assessment of how extensive or detailed a discussion of a subject is."},
+ {t:"desensitize",p:"v",u:7,d:"To make someone less likely to have an emotional response to something."},
+ {t:"deter",p:"v",u:11,d:"To deter a person from something is to prevent him or her from doing it or wanting to do it."},
+ {t:"digital",p:"adj",u:2,d:"If something is digital, it uses information that is stored, transmitted, and received in a numerical format."},
+ {t:"educational network",p:"n",u:2,d:"A television network that shows programming that is intended to teach or inform."},
+ {t:"emerging",p:"adj",u:15,d:"If something is emerging, it is just starting to exist or become popular."},
+ {t:"entertainment news",p:"n",u:3,d:"News programming about media celebrities."},
+ {t:"erroneous",p:"adj",u:11,d:"If something is erroneous, it is false."},
+ {t:"evening news",p:"n",u:3,d:"News programming that broadcasts late in the day, and generally has a more serious tone than a morning show."},
+ {t:"fact",p:"n",u:14,d:"A piece of information that is definitely true."},
+ {t:"false",p:"adj",u:13,d:"If something is false, it is not true."},
+ {t:"feeling",p:"n",u:14,d:"An opinion that a person has about something that is generally based on emotions rather than factual evidence."},
+ {t:"forecast",p:"n",u:3,d:"A prediction about upcoming events, usually referring to the weather."},
+ {t:"frequency capping",p:"n",u:12,d:"The process of ensuring that a particular website visitor does not see the same advertisement more than a certain number of times."},
+ {t:"fund",p:"v",u:11,d:"To fund an organization is to provide money for it for a particular purpose."},
+ {t:"geotargeting",p:"n",u:12,d:"The process of displaying advertisements online that are relevant to a person's current geographic location."},
+ {t:"graphics operator",p:"n",u:5,d:"A person who creates the visual information on the screen during a news broadcast, such as station logos, anchors' names, and charts or diagrams."},
+ {t:"hidden camera",p:"n",u:7,d:"A camera that is used to film or take pictures of people without their knowledge."},
+ {t:"hit",p:"n",u:12,d:"The process of finding and opening a particular webpage."},
+ {t:"honesty",p:"n",u:14,d:"The quality of being truthful."},
+ {t:"human interest story",p:"n",u:3,d:"A news broadcast about a person or group of people that has an emotional focus."},
+ {t:"impartial",p:"adj",u:14,d:"If something is impartial, it is not influenced by a particular person or group."},
+ {t:"imply",p:"v",u:13,d:"To imply something is to suggest it without stating it openly or directly."},
+ {t:"impression",p:"n",u:12,d:"The viewing of an advertisement once by a particular user, regardless of whether or not the user clicks the ad."},
+ {t:"insinuate",p:"v",u:13,d:"To intentionally say something in an indirect way, without stating it openly; usually refers to negative or accusatory information."},
+ {t:"ITAR-TASS",p:"abbrev",u:1,d:"A major news agency that is based in Russia and is controlled by the Russian government."},
+ {t:"journalistic standards",p:"n",u:11,d:"Principles and criteria that describe what the acceptable behavior of a journalist is."},
+ {t:"lawsuit",p:"n",u:13,d:"A disagreement that two or more parties take to a court of law to be solved."},
+ {t:"lead-in",p:"n",u:6,d:"An introduction to a story, such as a newscaster's comments before a correspondent's report."},
+ {t:"libel",p:"n",u:13,d:"The act of writing and publishing untrue information about someone in a way that could hurt his or her reputation."},
+ {t:"lighting",p:"n",u:7,d:"The use of lights to achieve an effect, such as to make something appear better on camera."},
+ {t:"link",p:"n",u:10,d:"A connection between one file or part of a file and another, such as the connection between websites."},
+ {t:"live broadcast",p:"n",u:9,d:"A program that is being aired at the same time as it is being recorded."},
+ {t:"live shot",p:"n",u:5,d:"A broadcast that takes place in real time, usually at a location other than a television studio."},
+ {t:"loaded word",p:"n",u:7,d:"A word that has strong positive or negative associations attached to it, beyond its literal meaning."},
+ {t:"local news",p:"n",u:2,d:"News information that is specific to a particular area or region, and is produced and aired only in that area or region."},
+ {t:"lower third graphic",p:"n",u:5,d:"A graphic that appears towards the bottom of a television screen, often some kind of text."},
+ {t:"market",p:"n",u:8,d:"A group of consumers who are interested in and able to purchase a certain type of product."},
+ {t:"media conglomerate",p:"n",u:10,d:"A large company that owns many other media companies, often including publishing, radio, movie, television, and Internet companies."},
+ {t:"membership",p:"n",u:11,d:"The state of being officially part of an organization or group."},
+ {t:"meta tag",p:"n",u:10,d:"A hidden part of a webpage that contains information about the contents of a webpage."},
+ {t:"meteorologist",p:"n",u:4,d:"A person who provides information and forecasts about the weather."},
+ {t:"mixing console",p:"n",u:5,d:"A machine that mixes or blends different sounds together, and also adjusts the levels of individual audio inputs."},
+ {t:"morning show",p:"n",u:3,d:"A television program that broadcasts early in the day, often a mixture of regular news and entertainment news."},
+ {t:"narrate",p:"v",u:6,d:"To narrate something is to provide a scripted commentary for it."},
+ {t:"news agency",p:"n",u:1,d:"Also called a wire service or newswire: a group of journalists who work together to create news articles, radio and television broadcasts which they then supply to news distributors."},
+ {t:"news cycle",p:"n",u:2,d:"A period of time in which a particular major event is reported, and then continues to receive coverage dealing with the background story, new developments, and people's reactions."},
+ {t:"news ticker",p:"n",u:5,d:"A line of scrolling text that is generally a lower third graphic and gives ongoing updates on news events."},
+ {t:"newscast",p:"n",u:3,d:"A television or radio program that presents information about the news."},
+ {t:"newsreader",p:"n",u:4,d:"A person who presents news during a news broadcast."},
+ {t:"newswire",p:"n",u:1,d:"Also called a news agency or wire service: a group of journalists who work together to create news articles, radio and television broadcasts which they then supply to news distributors."},
+ {t:"Nielsen ratings",p:"n pl.",u:8,d:"Television ratings that are collected by the Nielsen marketing company two to four times a year."},
+ {t:"nonprofit",p:"adj",u:11,d:"If an organization is nonprofit, its aim is to make enough money to cover its expenses and operating costs, but not to earn a profit for owners or investors."},
+ {t:"objectivity",p:"n",u:14,d:"The ability to make decisions or present information based only on facts and not opinions or feelings."},
+ {t:"off camera",p:"adv",u:4,d:"If something is off camera, it is not positioned to be visible by the camera."},
+ {t:"on-air",p:"adv",u:4,d:"If something occurs on-air, it is being broadcast on television."},
+ {t:"on camera",p:"adv",u:4,d:"If something is on camera, it is positioned to be visible by the camera."},
+ {t:"on-screen graphic",p:"n",u:5,d:"A piece of visual information, such as a logo or chart, that is on the television screen during a news broadcast."},
+ {t:"online",p:"adj",u:10,d:"If news is online, it is available on the Internet."},
+ {t:"opinion",p:"n",u:14,d:"The attitude that a person has towards something, especially about whether it is good or bad."},
+ {t:"opportunity",p:"n",u:15,d:"The option or possibility to do something."},
+ {t:"outlook",p:"n",u:15,d:"A prediction about what a situation will be like in the future."},
+ {t:"over the shoulder",p:"phrase",u:5,d:"If a graphic is over the shoulder, it appears on the television screen directly above the anchor's shoulder."},
+ {t:"package",p:"n",u:6,d:"A previously recorded, self-contained news report."},
+ {t:"paywall",p:"n",u:11,d:"A system that prevents people online from accessing the content of a website unless they have a subscription to it."},
+ {t:"persistent",p:"adj",u:9,d:"If someone is persistent, he or she insists on trying to achieve something, often despite difficulties."},
+ {t:"personal",p:"adj",u:14,d:"If something is personal, it relates to the opinions or feelings of a specific person."},
+ {t:"pick up",p:"v",u:1,d:"To pick up a story is to publish and circulate it."},
+ {t:"piece",p:"n",u:6,d:"A segment of a news broadcast that covers a particular story."},
+ {t:"podcast",p:"n",u:10,d:"A series of multimedia files that are released regularly, and which users can download and view or hear."},
+ {t:"prime time",p:"n",u:8,d:"A time period that lasts from eight p.m. until eleven p.m., typically when the most viewers are watching television."},
+ {t:"production truck",p:"n",u:5,d:"A vehicle in which remote broadcasts and live shots are put together and transmitted."},
+ {t:"pundit",p:"n",u:3,d:"A person who is an expert in some subject matter, and offers his or her opinions, advice, or commentary on a news program."},
+ {t:"ratings",p:"n pl.",u:8,d:"Numbers that indicate how many people watch a television show."},
+ {t:"reach",p:"n",u:2,d:"The number or percentage of people or households that were exposed to a form of media over a particular period."},
+ {t:"reader",p:"n",u:6,d:"A television news article that is spoken without additional sound or video to accompany it."},
+ {t:"redistribute",p:"v",u:1,d:"To redistribute something is to spread its parts out again or in a different manner."},
+ {t:"reference",p:"n",u:15,d:"A written statement about a person's qualifications, skills and character from someone who knows him or her, often provided to potential employers."},
+ {t:"relocate",p:"v",u:9,d:"To relocate is to move from one place to another."},
+ {t:"remote broadcast",p:"n",u:5,d:"A news broadcast that takes place somewhere other than a television studio."},
+ {t:"reputation",p:"n",u:13,d:"A general idea or opinion that people have about someone."},
+ {t:"résumé",p:"n",u:15,d:"A document that describes a person's education, work experience and skills, usually provided to potential employers."},
+ {t:"Reuters",p:"n",u:1,d:"A major, corporate news agency that is based in the United Kingdom."},
+ {t:"RSS feed",p:"n",u:10,d:"An RSS (Really Simple Syndication) feed is a standardized system for distributing news and other content online."},
+ {t:"rumor",p:"n",u:13,d:"Information about people or events that is not proven, and is discussed by people who are not directly familiar with the facts."},
+ {t:"sack",p:"n",u:6,d:"A collection of video clips that are edited for a news story."},
+ {t:"salary",p:"n",u:9,d:"An amount of money that a person receives regularly for performing a job."},
+ {t:"satellite",p:"n",u:2,d:"A device that is sent into space to send and receive signals for communication purposes."},
+ {t:"scatter market",p:"n",u:8,d:"Commercial advertisement time which advertisers purchase throughout the year rather than all at once."},
+ {t:"search engine",p:"n",u:10,d:"A webpage or computer program that searches online databases for specific information keyed in by a user."},
+ {t:"segment producer",p:"n",u:4,d:"A person who plans and directs one or more smaller parts of a television program."},
+ {t:"share",p:"v",u:10,d:"To share something is to tell someone else about it."},
+ {t:"skew",p:"v",u:14,d:"To skew information is to present it in a way that makes it no longer accurate."},
+ {t:"skill",p:"n",u:15,d:"A particular ability that requires training or experience to perform."},
+ {t:"slander",p:"n",u:13,d:"The act of publicly speaking untrue information about someone in a way that could hurt his or her reputation."},
+ {t:"slant",p:"v",u:14,d:"To slant a piece of information is to present it in a way that gives more support to a particular subject than normal."},
+ {t:"social media",p:"n",u:11,d:"Websites and applications that allow people to easily interact with each other in a social manner online."},
+ {t:"sound on tape",p:"n",u:6,d:"Audio for a broadcast that is recorded in the field, and matches the events that occur in a video."},
+ {t:"soundbite",p:"n",u:6,d:"A short clip of music or speech that is extracted from a longer piece of audio."},
+ {t:"spin",p:"v",u:14,d:"To spin a piece of information is to present it in a way that makes it seem better than it actually is."},
+ {t:"sports report",p:"n",u:3,d:"News programming about professional athletics events and players."},
+ {t:"spot",p:"n",u:8,d:"A particular time and duration during which an advertiser can air a commercial."},
+ {t:"streaming",p:"n",u:10,d:"The process of transmitting data continuously as it is being viewed or heard."},
+ {t:"sue",p:"v",u:13,d:"To sue someone is to bring a lawsuit against him or her."},
+ {t:"support",p:"v",u:14,d:"To support something is to offer evidence that something is accurate or correct."},
+ {t:"sweeps",p:"n pl.",u:8,d:"Periods of time during the year in which television ratings data are collected."},
+ {t:"tag",p:"n",u:6,d:"A conclusion to a story, such as a newscaster's comments after a report."},
+ {t:"tease",p:"n",u:7,d:"A short clip or highlight that is shown at the beginning of a show to attract the audience's attention."},
+ {t:"technical difficulty",p:"n",u:9,d:"A problem with a piece of equipment that prevents it from functioning normally."},
+ {t:"technology",p:"n",u:15,d:"The use of scientific knowledge for practical purposes, such as the creation of new machines."},
+ {t:"teleprompter",p:"n",u:4,d:"A machine that displays a script that someone is supposed to read, and is not in view of the audience."},
+ {t:"television director",p:"n",u:4,d:"A person who controls and supervises all of the different parts of a television program."},
+ {t:"the overnight",p:"n",u:8,d:"A time period that lasts from two a.m. until five a.m., typically when the fewest viewers are watching television."},
+ {t:"think on one's feet",p:"phrase",u:9,d:"To think on one's feet is to react quickly to a situation."},
+ {t:"time on site",p:"n",u:12,d:"A measurement of how long viewers remain on a particular webpage after they open it."},
+ {t:"title-safe",p:"adj",u:5,d:"If something is in the title-safe area, it appears in the area on a television screen that is always visible, regardless of the screen format."},
+ {t:"traditional",p:"adj",u:15,d:"If something is traditional, it is related to the way that people did something in the past."},
+ {t:"TV personality",p:"n",u:4,d:"Someone who is famous for being on television."},
+ {t:"uncensored",p:"adj",u:11,d:"If something is uncensored, it has not been changed or edited for content."},
+ {t:"uncertainty",p:"n",u:15,d:"The fact that something is unknown or may change unexpectedly."},
+ {t:"undercover",p:"adv",u:7,d:"If someone goes undercover, they are involved in work that is done in secret, generally for the purposes of an investigation."},
+ {t:"unethical",p:"adj",u:7,d:"If something is unethical, it violates standards of moral or professional behavior."},
+ {t:"unscripted",p:"adj",u:9,d:"If a broadcast is unscripted, its speakers are not reading from material that was prepared in advance."},
+ {t:"update",p:"n",u:3,d:"A part of a news program providing new information about something that was already reported on."},
+ {t:"upfront market",p:"n",u:8,d:"Commercial advertisement time which advertisers purchase at the beginning of the television season for the entire year."},
+ {t:"upheaval",p:"n",u:15,d:"A sudden change that affects people's lives."},
+ {t:"verification",p:"n",u:11,d:"The process of establishing how truthful something is."},
+ {t:"versatile",p:"adj",u:15,d:"If someone is versatile, he or she has a wide range of skills and abilities."},
+ {t:"vet",p:"v",u:11,d:"To vet something is to examine it very critically, often to make sure it meets some sort of standard."},
+ {t:"video switcher",p:"n",u:5,d:"A machine that allows a technician to change between two or more video sources."},
+ {t:"videographer",p:"n",u:5,d:"A person who operates the camera for a news broadcast."},
+ {t:"viewer",p:"n",u:8,d:"A person who is watching a television program."},
+ {t:"viral",p:"adj",u:11,d:"If something is viral, it spreads to many places very quickly."},
+ {t:"voiceover",p:"n",u:6,d:"Speech that is played during a video, but is not directly from the events depicted in the video."},
+ {t:"website",p:"n",u:10,d:"A location on the Internet that users can visit to access information from a particular company or other organization."},
+ {t:"wire service",p:"n",u:1,d:"Also called a news agency or newswire: a group of journalists who work together to create news articles, radio and television broadcasts which they then supply to news distributors."},
+ {t:"Xinhua",p:"n",u:1,d:"A major news agency that is based in China and is controlled by the Chinese government."}
+];
+const SPEC  = [
+ {t:"Agenda-setting",d:"The process by which the media focuses attention on certain issues, shaping public perception."},
+ {t:"Appeal",d:"The quality of being attractive or interesting, especially in media or advertising."},
+ {t:"Audience Engagement",d:"The interaction between media creators and their audience through feedback or participation."},
+ {t:"Bias",d:"A tendency to present information in a way that unfairly favors one side."},
+ {t:"Broadcasting",d:"The distribution of audio or video content to a dispersed audience via radio, television, or online platforms."},
+ {t:"Branding",d:"The process of creating and managing a brand's identity, image, and reputation."},
+ {t:"Citizen Journalism",d:"News or information reported by members of the public, often via social media or blogs."},
+ {t:"Clickbait",d:"Content designed to attract attention and generate clicks, often misleading or sensationalized."},
+ {t:"Crisis Communication",d:"The strategic communication used to manage and mitigate the impact of a crisis on an organization or individual."},
+ {t:"Cultural Sensitivity",d:"The awareness and understanding of cultural differences and their impact on communication."},
+ {t:"Digital Footprint",d:"The trail of data one leaves behind when using the internet, including social media activity."},
+ {t:"Disinformation",d:"False or misleading information deliberately spread to deceive people."},
+ {t:"Diversity",d:"The inclusion of different perspectives, backgrounds, and experiences in communication and media."},
+ {t:"Editorial",d:"An article or broadcast that expresses the opinion of the writer or broadcaster on a specific issue."},
+ {t:"Engagement Rate",d:"A metric used to measure the level of audience interaction with a piece of content, often in social media."},
+ {t:"Fake News",d:"Deliberately fabricated information or hoaxes spread with the intent to mislead."},
+ {t:"Filter Bubble",d:"A situation where individuals are exposed only to information that reinforces their beliefs, often through social media algorithms."},
+ {t:"Gatekeeping",d:"The process of filtering and controlling the information that reaches the public."},
+ {t:"Hashtag",d:"A keyword or phrase preceded by a hash sign (#), used to categorize content on social media platforms."},
+ {t:"Infographics",d:"Visual representations of information or data designed to make complex ideas easier to understand."},
+ {t:"Influencer",d:"A person who has the power to affect the decisions of others due to their authority, knowledge, position, or relationship with an audience."},
+ {t:"Interactivity",d:"The ability for an audience to engage with content or participate in communication actively."},
+ {t:"Journalistic Integrity",d:"The ethical principles that guide journalists in reporting news truthfully and fairly."},
+ {t:"Keyword",d:"A word or phrase used in search engines or social media to categorize or optimize content."},
+ {t:"Libel",d:"The act of publishing false statements that damage someone's reputation."},
+ {t:"Meme",d:"A humorous or viral piece of content that spreads rapidly on social media or the internet."},
+ {t:"Metadata",d:"Data that describes other data, providing information about its structure, origin, or usage."},
+ {t:"Microblogging",d:"Posting short, frequent updates, often through social media platforms such as Twitter or Tumblr."},
+ {t:"Monetization",d:"The process of generating revenue from content, such as through ads, subscriptions, or sales."},
+ {t:"News Cycle",d:"The period of time between the release of new stories and the focus of public attention on them."},
+ {t:"Opinion Piece",d:"An article or commentary expressing a personal viewpoint on an issue."},
+ {t:"Public Relations (PR)",d:"The practice of managing communication between an organization and its public to build a positive image."},
+ {t:"Reputation Management",d:"The practice of influencing and controlling an individual or organization's reputation, especially online."},
+ {t:"Sensationalism",d:"The use of shocking or exaggerated details in media to attract attention."},
+ {t:"Social Media Influencer",d:"An individual who leverages social media platforms to build a following and influence their audience."},
+ {t:"Social Proof",d:"The tendency for individuals to follow the actions of others, particularly in online behavior."},
+ {t:"Storytelling",d:"The art of conveying a narrative to engage an audience, often used in journalism and marketing."},
+ {t:"User-generated Content (UGC)",d:"Content created by users or consumers rather than professional creators."},
+ {t:"Viral Content",d:"Content that rapidly spreads across the internet, typically through social media sharing."},
+ {t:"Voiceover",d:"The voice of an unseen narrator in a film, broadcast, or video."},
+ {t:"Webinar",d:"A seminar or presentation conducted online, allowing interaction with a remote audience."},
+ {t:"Whitewashing",d:"The practice of downplaying or ignoring negative aspects of a situation, often in media or history."},
+ {t:"Ad Blocking",d:"The practice of preventing advertisements from being displayed on a website or app."},
+ {t:"Audience Demographics",d:"The characteristics of the audience, such as age, gender, income, and education, that influence communication strategies."},
+ {t:"Authenticity",d:"The quality of being genuine, real, and true to one's values, especially in digital content."},
+ {t:"Blockchain",d:"A decentralized digital ledger that securely records transactions or data across multiple computers."},
+ {t:"Brand Loyalty",d:"The tendency of consumers to consistently choose a particular brand over others."},
+ {t:"Content Curation",d:"The process of gathering and organizing relevant content from different sources for an audience."},
+ {t:"Crowdsourcing",d:"The practice of obtaining input, information, or funding from a large group of people, usually online."},
+ {t:"Cultural Capital",d:"The social and cultural knowledge that influences communication and access to resources."},
+ {t:"Data Mining",d:"The process of analyzing large sets of data to identify patterns or insights."},
+ {t:"Disruptive Innovation",d:"Innovations that significantly alter or disrupt existing industries or markets."},
+ {t:"Echo Chamber",d:"A situation where individuals are exposed only to ideas and opinions that reinforce their own beliefs."},
+ {t:"Ethical Journalism",d:"The practice of reporting news in a manner that adheres to ethical guidelines and standards."},
+ {t:"Event Marketing",d:"The use of events to promote a brand or product."},
+ {t:"Exposé",d:"A journalistic work that uncovers hidden or previously unknown facts, often about corruption or scandal."},
+ {t:"Fact-checking",d:"The process of verifying the accuracy of information before it is published."},
+ {t:"Gamification",d:"The application of game-design elements in non-game contexts, such as education or marketing."},
+ {t:"Geotargeting",d:"The practice of delivering content or advertisements based on a user's geographical location."},
+ {t:"Hate Speech",d:"Content that incites violence or discrimination against individuals or groups based on characteristics such as race, religion, or gender."},
+ {t:"Hyperlink",d:"A clickable link in a digital document that directs users to another page or resource."},
+ {t:"Influencer Marketing",d:"A strategy in which brands collaborate with influential individuals to promote their products."},
+ {t:"Interactive Media",d:"Media that requires active participation from the audience, such as video games or social media."},
+ {t:"Journalistic Objectivity",d:"The principle that journalists should report news without personal bias or opinion."},
+ {t:"Live Streaming",d:"The real-time broadcast of video or audio content over the internet."},
+ {t:"Media Convergence",d:"The merging of different types of media, such as print, television, and digital platforms."},
+ {t:"Media Literacy",d:"The ability to access, analyze, evaluate, and create media in various forms."},
+ {t:"Memetics",d:"The study of how ideas and cultural information spread, similar to the way genes spread in biology."},
+ {t:"Micro-influencers",d:"Individuals with smaller, highly engaged followings who can influence their audience in specific niches."},
+ {t:"Native Advertising",d:"Paid content designed to blend seamlessly with the surrounding editorial content."},
+ {t:"News Aggregator",d:"A platform or tool that collects and presents news articles from various sources."},
+ {t:"Opinion Leader",d:"An individual who has influence over others' opinions or behaviors, particularly in a social group."},
+ {t:"Podcasting",d:"The distribution of audio or video content on the internet for on-demand listening or viewing."},
+ {t:"Polls and Surveys",d:"Tools used to gather opinions or data from a specific group of people."},
+ {t:"Public Opinion",d:"The collective attitudes and beliefs of the public on an issue or topic."},
+ {t:"Rebranding",d:"The process of changing the image or perception of a brand."},
+ {t:"SEO (Search Engine Optimization)",d:"The process of improving a website's visibility on search engine result pages."},
+ {t:"Sensory Marketing",d:"A marketing approach that appeals to one or more of the five senses to influence consumer behavior."},
+ {t:"Social Listening",d:"The process of monitoring social media for mentions of a brand or topic."},
+ {t:"Social Media Management",d:"The process of planning, executing, and analyzing social media marketing campaigns."},
+ {t:"Sponsored Content",d:"Content that is paid for by a brand or advertiser to promote a product or service."},
+ {t:"Story Arc",d:"The narrative structure that guides the progression of a story from beginning to end."},
+ {t:"Stereotype",d:"A widely held but oversimplified and generalized belief about a particular group of people."},
+ {t:"Subtext",d:"The underlying meaning or message in communication, often unspoken or implied."},
+ {t:"Troll",d:"A person who deliberately posts provocative or upsetting content online to elicit strong reactions."},
+ {t:"User Experience (UX)",d:"The overall experience a person has when interacting with a product, especially in terms of ease and satisfaction."},
+ {t:"Viral Marketing",d:"Marketing strategies that encourage users to share content and spread it widely through social networks."},
+ {t:"Visual Identity",d:"The visual aspects of a brand, including logos, colors, fonts, and imagery."},
+ {t:"Voice Search",d:"A search conducted using voice commands, typically through smart devices."},
+ {t:"Whistleblowing",d:"The act of reporting unethical or illegal activities within an organization."},
+ {t:"Web Content",d:"The material published on websites, such as articles, videos, or images."},
+ {t:"Web Design",d:"The process of creating and arranging content for websites."},
+ {t:"Word-of-Mouth Marketing",d:"The process of promoting products or services through conversations among people."},
+ {t:"Workplace Communication",d:"The exchange of information within a professional environment."},
+ {t:"Youtuber",d:"An individual who creates and shares videos on the YouTube platform."},
+ {t:"Zoomerang",d:"A specific type of social media poll or survey tool."},
+ {t:"Brand Ambassadorship",d:"A partnership in which an individual or group promotes a brand over an extended period."},
+ {t:"Content Marketing",d:"The creation and distribution of valuable content to attract, engage, and retain customers."},
+ {t:"Digital Nomad",d:"A person who works remotely while traveling or living in different locations."},
+ {t:"Freelance Journalism",d:"A form of journalism where reporters are self-employed and work for multiple outlets rather than a single employer."}
+];
+GLOSS.forEach(d=>d.src='gloss'); SPEC.forEach(d=>d.src='spec');
+const VOCAB = [...GLOSS, ...SPEC];
+const PL = {
+ "24-hour":"całodobowy","above the fold":"widoczny bez przewijania (górna część strony)","Agence France-Presse":"francuska agencja prasowa (najstarsza na świecie)","aggregator":"agregator (serwis zbierający treści)","air":"wyemitować (w TV)","airwaves":"fale radiowe / eteru","Al Jazeera":"agencja informacyjna z Kataru","allegation":"zarzut, oskarżenie","alleged":"rzekomy, domniemany","anchor":"główny prezenter serwisu","Associated Press":"amerykańska agencja prasowa (non-profit)","attract":"przyciągać (zainteresowanie)","audio feed":"tor / sygnał audio","audio technician":"realizator dźwięku","banner":"baner (reklama na górze strony)","bias":"stronniczość, tendencyjność","break in":"wejście na antenę z pilną wiadomością","break into":"przerwać program (innym programem)","broadcast news":"wiadomości telewizyjne","broadcast television network":"naziemna sieć telewizyjna","bulk":"masowy, w dużej ilości","cable":"telewizja kablowa","camera angle":"kąt / ujęcie kamery","career":"kariera zawodowa","censorship":"cenzura","character generator":"generator napisów ekranowych","citizen journalist":"dziennikarz obywatelski","click":"kliknąć","click tracking":"śledzenie kliknięć","click-through rate":"współczynnik klikalności (CTR)","comment":"komentarz (pod treścią)","commentary":"komentarz, opinia","commercial":"reklama telewizyjna","commercial network":"komercyjna sieć telewizyjna","commission":"prowizja (za reklamy)","competition":"konkurencja","complex":"złożony, skomplikowany","comprehend":"rozumieć, pojmować","consolidate":"scalać, łączyć","corporation":"korporacja","correspondent":"korespondent","CPC":"koszt za kliknięcie","CPM":"koszt za 1000 wyświetleń","crew":"ekipa techniczna","crisis":"kryzys","damage":"uszkodzić, zaszkodzić","daypart":"pora dnia (do sprzedaży reklam)","debate":"debatować, dyskutować","debunk":"obalić (mit), zdemaskować","deceive":"oszukać, zwieść","dedication":"poświęcenie, oddanie","defame":"zniesławić","degree":"dyplom (uczelni)","depth":"głębia (analizy)","desensitize":"znieczulić emocjonalnie","deter":"odstraszać, zniechęcać","digital":"cyfrowy","educational network":"telewizja edukacyjna","emerging":"wschodzący, rodzący się","entertainment news":"wiadomości rozrywkowe","erroneous":"błędny, mylny","evening news":"wieczorne wydanie wiadomości","fact":"fakt","false":"fałszywy, nieprawdziwy","feeling":"odczucie, emocja","forecast":"prognoza (pogody)","frequency capping":"ograniczanie częstotliwości reklam","fund":"finansować","geotargeting":"geotargetowanie","graphics operator":"operator grafiki ekranowej","hidden camera":"ukryta kamera","hit":"odsłona (otwarcie strony)","honesty":"uczciwość","human interest story":"reportaż o ludziach (z emocjami)","impartial":"bezstronny","imply":"sugerować, dawać do zrozumienia","impression":"wyświetlenie (reklamy)","insinuate":"insynuować","ITAR-TASS":"rosyjska agencja prasowa (państwowa)","journalistic standards":"standardy dziennikarskie","lawsuit":"pozew, proces sądowy","lead-in":"zapowiedź / wprowadzenie do materiału","libel":"zniesławienie (na piśmie)","lighting":"oświetlenie","link":"link, odnośnik","live broadcast":"transmisja na żywo","live shot":"relacja na żywo (z terenu)","loaded word":"słowo nacechowane emocjonalnie","local news":"wiadomości lokalne","lower third graphic":"pasek / grafika u dołu ekranu","market":"rynek (grupa konsumentów)","media conglomerate":"konglomerat medialny","membership":"członkostwo","meta tag":"metatag (ukryty znacznik strony)","meteorologist":"meteorolog","mixing console":"konsoleta / mikser dźwięku","morning show":"program poranny","narrate":"narrować, czytać tekst (lektor)","news agency":"agencja prasowa","news cycle":"cykl informacyjny","news ticker":"przewijany pasek wiadomości","newscast":"serwis informacyjny (audycja)","newsreader":"prezenter / lektor wiadomości","newswire":"agencja prasowa (serwis depesz)","Nielsen ratings":"wyniki oglądalności Nielsena","nonprofit":"non-profit, nienastawiony na zysk","objectivity":"obiektywizm","off camera":"poza kadrem","on-air":"na antenie (nadawany)","on camera":"w kadrze","on-screen graphic":"grafika ekranowa","online":"online, w internecie","opinion":"opinia, pogląd","opportunity":"szansa, okazja","outlook":"prognoza, perspektywa","over the shoulder":"grafika nad ramieniem prezentera","package":"gotowy materiał (nagrany reportaż)","paywall":"paywall (płatny dostęp)","persistent":"wytrwały, uporczywy","personal":"osobisty","pick up":"podchwycić i rozpowszechnić (materiał)","piece":"materiał, fragment serwisu","podcast":"podcast","prime time":"czas najwyższej oglądalności","production truck":"wóz produkcyjny / transmisyjny","pundit":"ekspert, komentator","ratings":"oglądalność, wyniki","reach":"zasięg (odbiorców)","reader":"wiadomość czytana (bez wideo)","redistribute":"rozprowadzić ponownie","reference":"referencje, opinia (o kandydacie)","relocate":"przeprowadzić się, przenieść się","remote broadcast":"transmisja zdalna (spoza studia)","reputation":"reputacja","résumé":"CV, życiorys","Reuters":"brytyjska agencja prasowa","RSS feed":"kanał RSS","rumor":"plotka, pogłoska","sack":"zestaw klipów wideo (do montażu)","salary":"pensja, wynagrodzenie","satellite":"satelita","scatter market":"rynek doraźny (reklamy kupowane w ciągu roku)","search engine":"wyszukiwarka","segment producer":"producent segmentu","share":"podzielić się (informacją)","skew":"zniekształcić (informację)","skill":"umiejętność","slander":"zniesławienie ustne, pomówienie","slant":"naginać, przedstawiać tendencyjnie","social media":"media społecznościowe","sound on tape":"dźwięk z terenu (nagrany)","soundbite":"krótki cytat dźwiękowy","spin":"korzystnie przedstawiać, koloryzować","sports report":"wiadomości sportowe","spot":"blok / czas reklamowy (spot)","streaming":"streaming, transmisja strumieniowa","sue":"pozwać (do sądu)","support":"poprzeć (dowodami)","sweeps":"okresy pomiaru oglądalności","tag":"zakończenie materiału (komentarz)","tease":"zajawka, zapowiedź","technical difficulty":"usterka techniczna","technology":"technologia","teleprompter":"prompter (wyświetlacz tekstu)","television director":"reżyser telewizyjny","the overnight":"pora nocna (najniższa oglądalność)","think on one's feet":"szybko reagować, myśleć w biegu","time on site":"czas spędzony na stronie","title-safe":"obszar bezpieczny dla napisów","traditional":"tradycyjny","TV personality":"osobowość telewizyjna","uncensored":"nieocenzurowany","uncertainty":"niepewność","undercover":"pod przykryciem, w tajemnicy","unethical":"nieetyczny","unscripted":"bez scenariusza","update":"aktualizacja (nowe informacje)","upfront market":"przedsprzedaż reklam na cały sezon","upheaval":"wstrząs, gwałtowna zmiana","verification":"weryfikacja","versatile":"wszechstronny","vet":"sprawdzać, weryfikować krytycznie","video switcher":"mikser / przełącznik wizji","videographer":"operator kamery","viewer":"widz","viral":"wirusowy (szybko rozprzestrzeniający się)","voiceover":"narracja z offu, głos lektora","website":"strona internetowa","wire service":"agencja prasowa (serwis depesz)","Xinhua":"chińska agencja prasowa (państwowa)",
+ "Agenda-setting":"ustalanie agendy (kierowanie uwagą opinii publicznej)","Appeal":"atrakcyjność, przyciąganie uwagi","Audience Engagement":"zaangażowanie odbiorców","Bias":"stronniczość, tendencyjność","Broadcasting":"nadawanie, emisja (radio/TV/online)","Branding":"budowanie marki","Citizen Journalism":"dziennikarstwo obywatelskie","Clickbait":"clickbait (przynęta na kliknięcia)","Crisis Communication":"komunikacja kryzysowa","Cultural Sensitivity":"wrażliwość kulturowa","Digital Footprint":"cyfrowy ślad","Disinformation":"dezinformacja (celowa)","Diversity":"różnorodność","Editorial":"artykuł redakcyjny / komentarz redakcji","Engagement Rate":"wskaźnik zaangażowania","Fake News":"fałszywe wiadomości (fake news)","Filter Bubble":"bańka filtrująca","Gatekeeping":"selekcja informacji (gatekeeping)","Hashtag":"hashtag","Infographics":"infografika","Influencer":"influencer","Interactivity":"interaktywność","Journalistic Integrity":"rzetelność dziennikarska","Keyword":"słowo kluczowe","Libel":"zniesławienie (na piśmie)","Meme":"mem","Metadata":"metadane","Microblogging":"mikroblogowanie","Monetization":"monetyzacja","News Cycle":"cykl informacyjny","Opinion Piece":"tekst opiniujący, felieton","Public Relations (PR)":"public relations (PR)","Reputation Management":"zarządzanie reputacją","Sensationalism":"sensacjonizm","Social Media Influencer":"influencer w mediach społecznościowych","Social Proof":"społeczny dowód słuszności","Storytelling":"snucie narracji (storytelling)","User-generated Content (UGC)":"treści tworzone przez użytkowników (UGC)","Viral Content":"treści wirusowe","Voiceover":"narracja z offu, głos lektora","Webinar":"webinar","Whitewashing":"wybielanie, tuszowanie","Ad Blocking":"blokowanie reklam","Audience Demographics":"demografia odbiorców","Authenticity":"autentyczność","Blockchain":"blockchain","Brand Loyalty":"lojalność wobec marki","Content Curation":"kuratela treści (selekcja i porządkowanie)","Crowdsourcing":"crowdsourcing","Cultural Capital":"kapitał kulturowy","Data Mining":"eksploracja danych","Disruptive Innovation":"innowacja przełomowa","Echo Chamber":"komora pogłosowa (bańka)","Ethical Journalism":"dziennikarstwo etyczne","Event Marketing":"marketing wydarzeń","Exposé":"materiał demaskatorski, exposé","Fact-checking":"weryfikacja faktów","Gamification":"grywalizacja","Geotargeting":"geotargetowanie","Hate Speech":"mowa nienawiści","Hyperlink":"hiperłącze","Influencer Marketing":"marketing influencerów","Interactive Media":"media interaktywne","Journalistic Objectivity":"obiektywizm dziennikarski","Live Streaming":"transmisja na żywo (streaming)","Media Convergence":"konwergencja mediów","Media Literacy":"kompetencje medialne","Memetics":"memetyka","Micro-influencers":"mikroinfluencerzy","Native Advertising":"reklama natywna","News Aggregator":"agregator wiadomości","Opinion Leader":"lider opinii","Podcasting":"podcasting","Polls and Surveys":"sondaże i ankiety","Public Opinion":"opinia publiczna","Rebranding":"rebranding (zmiana wizerunku marki)","SEO (Search Engine Optimization)":"SEO (optymalizacja pod wyszukiwarki)","Sensory Marketing":"marketing sensoryczny","Social Listening":"monitoring mediów społ. (social listening)","Social Media Management":"zarządzanie mediami społecznościowymi","Sponsored Content":"treść sponsorowana","Story Arc":"łuk narracyjny","Stereotype":"stereotyp","Subtext":"podtekst","Troll":"troll","User Experience (UX)":"doświadczenie użytkownika (UX)","Viral Marketing":"marketing wirusowy","Visual Identity":"identyfikacja wizualna","Voice Search":"wyszukiwanie głosowe","Whistleblowing":"sygnalizowanie nieprawidłowości (whistleblowing)","Web Content":"treści internetowe","Web Design":"projektowanie stron www","Word-of-Mouth Marketing":"marketing szeptany","Workplace Communication":"komunikacja w miejscu pracy","Youtuber":"youtuber","Zoomerang":"Zoomerang (narzędzie do ankiet online)","Brand Ambassadorship":"ambasadorstwo marki","Content Marketing":"marketing treści","Digital Nomad":"cyfrowy nomada","Freelance Journalism":"dziennikarstwo niezależne (freelance)"
+};
+const TOPICS = {
+  bias:"Media Bias", chatgpt:"ChatGPT & Writing", culture:"Cultural Safety",
+  misinfo:"Fact-Checking", radio:"Public Radio", social:"Social Media vs News",
+  sports:"Sports Journalism", war:"War Journalism"
+};
+TOPICS.vocab = 'Słownictwo';
+const ARTQ = [
+ // ---- Bias ----
+ {t:"bias", q:`According to the article, when do Republicans and Democrats actually notice "bias" in a news story?`,
+  a:[`Only when the story clearly favors the OTHER party`,`Only when the story uses emotional language`,`Whenever a story quotes a politician`,`Only in stories about the economy`],
+  e:`Each side sees a story tilted toward their own party as "unbiased" — bias is in the eye of the beholder.`},
+ {t:"bias", q:`In community polls, roughly what share of people say their local media are biased — and how does it split?`,
+  a:[`About half say yes, split fairly evenly between "anti-Republican" and "anti-Democrat"`,`Almost everyone says yes, mostly "anti-Republican"`,`Only a tiny minority notice any bias`,`Most say their media are perfectly neutral`],
+  e:`About half say biased; a bit over a quarter say anti-Republican, a bit under a quarter say anti-Democrat — pointing in opposite directions.`},
+ {t:"bias", q:`What does the author say the First Amendment requires about media bias?`,
+  a:[`Nothing — it only stops Congress from suppressing viewpoints, not from being biased`,`That all outlets must report both sides equally`,`That broadcasters be licensed for neutrality`,`That newspapers print corrections`],
+  e:`A free press is allowed to be biased; the Amendment just bars Congress from systematically silencing a viewpoint.`},
+ {t:"bias", q:`When did "objective journalism" reach what the author calls its "full flower"?`,
+  a:[`In the few decades when three broadcast TV networks were the main news source`,`At the founding of the United States`,`After the rise of social media`,`During the partisan-newspaper era of the 1800s`],
+  e:`Early US papers were openly partisan; objectivity peaked only briefly during the era of three dominant TV networks.`},
+ {t:"bias", q:`What does the author call the ONE real form of media bias?`,
+  a:[`A bias toward dramatic, conflict-driven stories that attract an audience`,`A hidden bias toward the Democratic Party`,`A bias toward government press releases`,`A bias against new technology`],
+  e:`"If it bleeds, it leads" — outlets chase drama for audiences, crowding out the systemic coverage democracy needs.`},
+ {t:"bias", q:`The "Man bites dog" and "underage sheep" headlines are used to illustrate what?`,
+  a:[`That media favor sensational stories because that's what audiences will read`,`That journalists invent fake stories`,`That rural news is ignored`,`That headlines are always misleading`],
+  e:`Both jokes show audiences pick the shocking story — so outlets supply drama over dry but important news.`},
+ // ---- ChatGPT ----
+ {t:"chatgpt", q:`The article frames ChatGPT as the latest step in what history?`,
+  a:[`A long line of technologies for reducing the labour of writing`,`The history of artificial general intelligence`,`The decline of print newspapers`,`The growth of social media platforms`],
+  e:`It lists the printing press, telegram, typewriter, word processors and PCs as predecessors.`},
+ {t:"chatgpt", q:`Which workers does the article say will be affected most?`,
+  a:[`Those whose jobs involve a lot of writing — journalists, researchers, policy analysts`,`Factory and warehouse workers`,`Doctors and nurses`,`Professional athletes`],
+  e:`Writing-heavy white-collar roles are the most exposed to AI chatbots.`},
+ {t:"chatgpt", q:`How could AI chatbots make writing MORE inclusive, per the article?`,
+  a:[`By helping non-native speakers compete on ideas rather than on writing speed`,`By replacing all human editors`,`By making every text identical`,`By banning jargon`],
+  e:`Some people win just by being faster in their first language; AI could level that out.`},
+ {t:"chatgpt", q:`What concern does the article raise about how EMPLOYERS might use these tools?`,
+  a:[`Using them to cut costs and pressure staff to "do more with less"`,`Banning them entirely to avoid risk`,`Giving all profits to workers`,`Hiring far more writers`],
+  e:`History shows labour-saving tools often raise output expectations rather than improving work quality.`},
+ {t:"chatgpt", q:`What human-cost example does the article give from training the model?`,
+  a:[`Kenyan workers paid ~$1–$2/hour to label toxic text, which was traumatic`,`Engineers working unpaid overtime`,`Writers losing copyright lawsuits`,`Students banned from universities`],
+  e:`Low-paid workers labelled offensive content so the system could detect it — nearly ending the project.`},
+ {t:"chatgpt", q:`What do the authors say is needed to protect workers from heavier workloads?`,
+  a:[`Regulation that sets an enforced "floor" for decent work, not just an aspirational "ceiling"`,`A complete ban on AI in offices`,`Letting the market decide with no rules`,`Mandatory AI training for everyone`],
+  e:`They want real, enforced standards (e.g. caps on AI-assisted output), not vague goals.`},
+ // ---- Culture ----
+ {t:"culture", q:`What event opens the article on cultural safety?`,
+  a:[`The ABC apologised to staff for racism and cultural insensitivity in its newsrooms`,`A new journalism degree was launched`,`A First Nations TV channel closed`,`A government banned biased reporting`],
+  e:`Indigenous and diverse ABC staff reported feeling unwelcome and facing online abuse.`},
+ {t:"culture", q:`How does the article define "cultural safety"?`,
+  a:[`A space with no assault, challenge or denial of First Nations people's identities and experiences`,`A legal requirement to hire Indigenous staff`,`A ban on reporting Indigenous stories`,`A style of neutral writing`],
+  e:`It centres respect for Aboriginal and Torres Strait Islander identity and experience.`},
+ {t:"culture", q:`How is cultural safety primarily built, according to the article?`,
+  a:[`Non-Indigenous people deeply listening to First Nations perspectives and sharing power`,`Hiring more managers`,`Writing more news stories`,`Adding a disclaimer to articles`],
+  e:`It also means addressing unconscious bias and supporting Indigenous self-determination.`},
+ {t:"culture", q:`What did the study of 100+ journalism assessments find?`,
+  a:[`Only one had an explicit focus on an Indigenous topic`,`Most focused heavily on Indigenous affairs`,`None mentioned ethics at all`,`Half required Indigenous internships`],
+  e:`Interviews with 17 students confirmed how minimal their education on Indigenous affairs was.`},
+ {t:"culture", q:`Why is simply hiring more First Nations journalists not a complete solution?`,
+  a:[`Burnout from toxic workplace conditions keeps their numbers low`,`There is no demand for their work`,`They prefer other careers`,`Universities refuse to admit them`],
+  e:`High burnout in hostile newsrooms drives the low proportion of Indigenous journalists.`},
+ {t:"culture", q:`What did the interviewed students mostly want from their universities?`,
+  a:[`More, sustained training on Indigenous affairs — not just one week on racism`,`Fewer assignments`,`No coverage of Indigenous topics`,`Shorter degrees`],
+  e:`They wanted Indigenous content embedded throughout the curriculum, not treated as a one-off.`},
+ // ---- Misinformation / fact-checking ----
+ {t:"misinfo", q:`How did the number of fact-checking operations change from 2008 to 2022?`,
+  a:[`It rose from 11 to 424 (then dipped slightly to about 417)`,`It fell from 424 to 11`,`It stayed flat the whole time`,`It doubled every year without stopping`],
+  e:`The NYT framed the recent slight dip as "stagnation," but the long-term growth is huge.`},
+ {t:"misinfo", q:`How does the author challenge the NYT's "momentum has tapered off" claim?`,
+  a:[`Some orgs grew sharply (Africa Check, Maldita) and growth continues in Africa, the Middle East and Asia`,`By saying fact-checking never worked`,`By proving the NYT invented its numbers`,`By arguing misinformation has disappeared`],
+  e:`The picture is uneven: declines in some regions, strong growth in others.`},
+ {t:"misinfo", q:`What is Google's "Claim Review" database?`,
+  a:[`A shared record where fact-checkers log checks — roughly 300,000 claims verified`,`A tool that writes fake news`,`A social media app`,`A government censorship list`],
+  e:`It's impressive but tiny next to the scale of the problem, which AI may worsen.`},
+ {t:"misinfo", q:`What do recent studies say about whether fact-checking works?`,
+  a:[`It has a significantly positive effect on understanding and durably reduces belief in misinformation`,`It has no measurable effect at all`,`It only works on experts`,`It makes people believe more falsehoods`],
+  e:`"Warning labels" cut belief and spread — even among people who distrust fact-checkers.`},
+ {t:"misinfo", q:`What key challenge limits fact-checking's success?`,
+  a:[`People who see the misinformation often aren't the same people who see the fact-checks`,`Fact-checks are illegal in most countries`,`There are too few false claims to check`,`Politicians always retract claims`],
+  e:`The two audiences frequently don't overlap, so corrections miss their target.`},
+ {t:"misinfo", q:`Tom Rosenstiel compared misinformation to what?`,
+  a:[`A social condition like crime — something you must constantly monitor, not a one-time fix`,`A plumbing problem you simply repair`,`A disease with a cure`,`A passing fashion trend`],
+  e:`The metaphor reframes fact-checking as ongoing maintenance, not a permanent solution.`},
+ // ---- Public radio ----
+ {t:"radio", q:`Roughly how many local newspapers have closed since 2005?`,
+  a:[`More than 2,500, most of them weeklies`,`About 250`,`Fewer than 100`,`Around 10,000`],
+  e:`The closures are continuing, fuelling the local news crisis.`},
+ {t:"radio", q:`Why does the author call the local news crisis a "democracy crisis"?`,
+  a:[`Communities losing papers see drops in voting, solidarity, local awareness and government responsiveness`,`Because newspapers endorse candidates`,`Because radio is partisan`,`Because billionaires buy the papers`],
+  e:`Losing local coverage measurably weakens civic life.`},
+ {t:"radio", q:`What three advantages does public radio bring to filling the gap?`,
+  a:[`Trust, low production cost, and reach (98% of US homes)`,`Advertising, celebrity hosts, and TV tie-ins`,`Government control, subsidies, and ratings`,`Speed, sports, and weather`],
+  e:`Trust in public broadcasting ranks above other major US outlets.`},
+ {t:"radio", q:`What was the central finding of the survey of NPR member stations?`,
+  a:[`They have a staffing problem — potential, but news teams that are too small`,`They have too many journalists`,`They make large profits`,`They refuse to cover local news`],
+  e:`60% of stations have 10 or fewer news staff, by a generous definition.`},
+ {t:"radio", q:`What's one consequence of the staffing shortage?`,
+  a:[`Stations aren't very "local" — only about 2 hours of local news in a 13-hour weekday window`,`They broadcast only music`,`They overcover local government`,`They have no listeners`],
+  e:`Small-staffed stations manage barely an hour of local news, even counting repeats.`},
+ {t:"radio", q:`How much new annual funding does the author estimate is needed?`,
+  a:[`Roughly $150 million per year, targeted to the communities most in need`,`About $5 million total`,`Over $50 billion per year`,`Nothing — current budgets suffice`],
+  e:`Because needy communities are low-income, the money would have to come from outside sources.`},
+ // ---- Social media vs news ----
+ {t:"social", q:`What did 90% of UK editors believe, per the News Media Association survey?`,
+  a:[`That Google and Meta pose an existential threat to journalism`,`That social media saved journalism`,`That print will fully recover`,`That AI is the only threat`],
+  e:`Relying on platforms that de-prioritise news has become very risky for news outlets.`},
+ {t:"social", q:`What does the article mean by "platformed publishing"?`,
+  a:[`News orgs have almost no control over distribution because they publish mainly to platforms they don't influence`,`Publishing only on paper`,`Letting readers write the news`,`Charging for every article`],
+  e:`Platforms set the technology, business models and rules; publishers just live with the consequences.`},
+ {t:"social", q:`Which example shows a publisher trying to reclaim control?`,
+  a:[`NZ's Stuff stopped posting on X except urgent public-interest stories`,`The BBC bought Twitter`,`Meta funded a new newspaper`,`Google launched a print edition`],
+  e:`Leaving platforms is one way to build resilience into revenue models.`},
+ {t:"social", q:`What is happening to the visibility of news ON the platforms?`,
+  a:[`It's rapidly declining — Meta killing the News tab, Threads avoiding hard news, X dropping headlines`,`It's growing fast`,`It's now legally protected`,`It's unchanged since 2015`],
+  e:`Google and Facebook admit news is only a tiny fraction of their content.`},
+ {t:"social", q:`What did Australia and Canada do, and how did platforms respond?`,
+  a:[`Passed laws making platforms pay publishers — platforms responded with news "blackouts"`,`Banned all social media`,`Nationalised the newspapers`,`Gave platforms tax breaks`],
+  e:`Blackouts made news invisible to users in those countries as a pressure tactic.`},
+ {t:"social", q:`How do current platform payments compare with what a US study says is owed?`,
+  a:[`Far less — the study estimated Facebook owes ~$1.9bn and Google ~$10–12bn annually`,`Far more than owed`,`Exactly the right amount`,`Nothing is owed at all`],
+  e:`The author expects payments to dwindle, not grow, as platforms deprioritise news.`},
+ // ---- Sports journalism ----
+ {t:"sports", q:`Why did sports journalism have "apolitical origins"?`,
+  a:[`Publishers moved away from partisan party organs to attract wider audiences, and sports sold papers`,`The government banned political sports writing`,`Athletes refused political questions`,`Sports had no readers`],
+  e:`Those commercial, access-driven origins made reporters reluctant to be critical.`},
+ {t:"sports", q:`What did the "toy box" metaphor mean inside newsrooms?`,
+  a:[`Other journalists saw sports reporters as frivolous, not serious watchdogs`,`Sports got the biggest budgets`,`Sports desks were physically separate`,`Reporters used toy cameras`],
+  e:`They were seen as gurus of game tactics rather than contributors to serious public issues.`},
+ {t:"sports", q:`How did early coverage of Serena Williams tend to frame her?`,
+  a:[`It sidestepped gendered racism, focusing on her father, "style," and her fashion`,`It focused mainly on her activism`,`It ignored her completely`,`It centred her views on maternal health`],
+  e:`Coverage even implied she didn't fit "respectable" tennis and was "damaging" the women's game.`},
+ {t:"sports", q:`What is "episodic" journalism, as the article uses the term?`,
+  a:[`Coverage that spotlights a single event while cutting it off from the larger forces behind it`,`A weekly TV sports recap`,`Reporting only on championships`,`Long investigative series`],
+  e:`It isolates an incident from the systems (racism, patriarchy) that helped produce it.`},
+ {t:"sports", q:`Which examples does the article give of episodic framing?`,
+  a:[`2001 Indian Wells abuse, Larry Nassar as "one bad apple," NFL violence as isolated acts`,`The World Cup and the Olympics`,`Tennis scoring rules`,`Ticket-price coverage`],
+  e:`Each was framed as a lone incident rather than part of a wider pattern.`},
+ {t:"sports", q:`How did Serena Williams push sports journalism to change?`,
+  a:[`She forced reporters to address race, gender, maternal care and pay disparities — beyond "stick to sports"`,`She banned reporters from her matches`,`She asked for less coverage`,`She avoided all interviews`],
+  e:`Her activism helped the field shed its "stick-to-sports" ethos.`},
+ // ---- War journalism ----
+ {t:"war", q:`Per the Committee to Protect Journalists, what makes the Gaza-Israel war notable?`,
+  a:[`It's the deadliest conflict for media workers since CPJ began counting in 1992`,`No journalists were harmed`,`It's the first war ever covered live`,`Only foreign reporters were present`],
+  e:`At the time of writing, at least 39 journalists/media workers had been killed in a month.`},
+ {t:"war", q:`Who make up most of the journalist victims described?`,
+  a:[`Mostly Palestinian journalists killed in Israel's attacks on Gaza`,`Mostly American correspondents`,`Mostly European photographers`,`No clear pattern`],
+  e:`The victims also include four Israelis killed on Oct 7 and a Beirut-based videographer.`},
+ {t:"war", q:`What does international law require of combatants regarding journalists?`,
+  a:[`To take all reasonable steps to treat them as civilians and safeguard their lives`,`To embed them with troops`,`To censor their reports`,`To provide them weapons`],
+  e:`The IFJ urged Israel to observe this; the military said it couldn't guarantee staff safety.`},
+ {t:"war", q:`Why does the "propaganda war" matter so much?`,
+  a:[`Online narratives shape public support, which converts into political, financial and military aid`,`It only affects social media likes`,`It has no real-world impact`,`It decides sports outcomes`],
+  e:`Each side works to portray itself as the victim, so controlling the narrative is strategic.`},
+ {t:"war", q:`Why is good journalism called "more important than ever" here?`,
+  a:[`Without it we rely on unchecked claims and unfiltered social posts that create confusion, not clarity`,`Because it entertains audiences`,`Because it is cheaper than other media`,`Because governments require it`],
+  e:`Journalists' professional protocols (accuracy, independence, right of reply) build trustworthy information.`},
+ {t:"war", q:`What has the UN created, and how well is it working?`,
+  a:[`A Plan of Action on the Safety of Journalists — a decade old and clearly not working well`,`A global press army`,`A ban on war reporting`,`A fund that ended all attacks`],
+  e:`About eight in ten journalist murders worldwide still go unsolved.`}
+];
+
+const ARTICLES = [
+ {k:'bias', ic:'⚖️', title:'Media Bias', sub:'Dlaczego każdy widzi stronniczość gdzie indziej', points:[
+   '<b>„Stronniczość jest w oku patrzącego"</b> — ludzie uznają tekst za stronniczy głównie wtedy, gdy faworyzuje <i>drugą</i> stronę. Ok. połowa ludzi widzi lokalne media jako stronnicze, po równo w obie strony.',
+   'Dla wielu „bias" znaczy po prostu „wszystko, z czym się nie zgadzam". Amerykańska polityka jest mocno spolaryzowana.',
+   '<b>„Media" to nie jeden byt</b> — istnieją setki tysięcy źródeł na całym spektrum. Wolna prasa = wiele perspektyw.',
+   'Pierwsza Poprawka <b>nie wymaga</b> bezstronności — zabrania tylko Kongresowi tłumienia poglądów. Wczesne gazety USA były jawnie partyjne; „obiektywne dziennikarstwo" rozkwitło dopiero w erze 3 sieci TV.',
+   '<b>Jedyna realna stronniczość:</b> skłonność do dramatu i konfliktu, które przyciągają widownię („if it bleeds, it leads") — to wypiera ważne dla demokracji tematy systemowe.',
+   'Napędza to publiczność — to my klikamy „Man bites dog" i skandale zamiast nudnych, ważnych analiz.']},
+ {k:'chatgpt', ic:'🤖', title:'ChatGPT & Writing', sub:'Szanse i zagrożenia dla zawodowych piszących', points:[
+   'ChatGPT to kolejny etap długiej historii technologii <b>zmniejszających trud pisania</b> (prasa drukarska → telegraf → maszyna do pisania → AI).',
+   '<b>Plusy:</b> szybkość, pokonywanie blokady twórczej i barier językowych; może uczynić pisanie bardziej <b>inkluzywnym</b> (liczą się pomysły, nie szybkość w języku ojczystym).',
+   '<b>Minusy:</b> możliwa utrata pracy (szacunki 9%–70%); ryzyko, że pracodawcy każą „robić więcej mniejszym nakładem".',
+   '<b>Koszt ludzki:</b> kenijscy pracownicy płaceni ~1–2 $/h za etykietowanie toksycznych treści (traumatyczne).',
+   '<b>Problem praw autorskich:</b> niejasne, kto jest właścicielem tekstu od AI → ryzyko naruszeń.',
+   'Autorzy postulują <b>regulacje</b> ustalające egzekwowalną „podłogę" przyzwoitej pracy (np. limity treści tworzonych przez AI), nie tylko aspiracyjny „sufit".']},
+ {k:'culture', ic:'🌏', title:'Cultural Safety', sub:'Dlaczego dziennikarze potrzebują kompetencji kulturowej', points:[
+   'Punkt wyjścia: ABC przeprosiło za rasizm i brak wrażliwości w redakcjach; rdzenni i zróżnicowani pracownicy czuli się niemile widziani i doświadczali hejtu.',
+   'Australijskie media długo <b>krzywdząco przedstawiały</b> rdzennych mieszkańców (stereotypy, rasistowskie karykatury, rama „przemoc/ofiara").',
+   '<b>Bezpieczeństwo kulturowe</b> = przestrzeń bez ataku, kwestionowania czy negowania tożsamości First Nations; budowane przez głębokie słuchanie, dzielenie się władzą i pracę nad uprzedzeniami.',
+   '<b>Badanie:</b> ze 100+ prac zaliczeniowych tylko JEDNA dotyczyła wprost tematu rdzennego; studenci mówili, że ich edukacja w tym zakresie była minimalna.',
+   'Studenci chcą <b>stałej</b> obecności treści rdzennych, nie „jednego tygodnia o rasizmie".',
+   'Samo zatrudnianie większej liczby rdzennych dziennikarzy nie wystarczy — wysokie <b>wypalenie</b> w toksycznych redakcjach; uczelnie muszą dać czas i zasoby.']},
+ {k:'misinfo', ic:'🔎', title:'Fact-Checking', sub:'Jak walka z dezinformacją realnie działa', points:[
+   '„Fake news kocha kryzys" (wybory, COVID, Izrael–Gaza).',
+   'Liczba organizacji fact-checkingowych wzrosła z <b>11 (2008) do 424 (2022)</b>; nierównomiernie — gdzieś maleje, w Afryce/na Bliskim Wschodzie/w Azji rośnie. Teza NYT o „stagnacji" jest zbyt wąska.',
+   'Baza Google <b>„Claim Review"</b> — ok. 300 000 zweryfikowanych twierdzeń; imponujące, ale małe wobec skali problemu (AI może go pogłębić i pomóc w walce).',
+   '<b>Fact-checking działa:</b> trwale obniża wiarę w dezinformację; „etykiety ostrzegawcze" pomagają nawet u osób nieufnych wobec fact-checkerów.',
+   '<b>Ograniczenie:</b> ci, którzy widzą dezinformację, często nie widzą sprostowań (publiczności się nie pokrywają).',
+   'Poza informowaniem: <b>naciskają polityków</b>, prostują oficjalne rejestry (np. zasady Izby Gmin), uczą medialnie. Rosenstiel: dezinformacja to nie hydraulika do naprawy, lecz stan społeczny jak przestępczość — trzeba go monitorować.']},
+ {k:'radio', ic:'📻', title:'Public Radio', sub:'Ratunek dla lokalnych wiadomości?', points:[
+   'Od 2005 zamknięto <b>ponad 2 500 lokalnych gazet</b> → to także <b>kryzys demokracji</b> (niższa frekwencja, słabsza wspólnota, mniejsza rozliczalność władz).',
+   'Radio publiczne jest pomijane, ale ma 3 atuty: <b>zaufanie</b> (najwyższe z głównych mediów USA), <b>niski koszt</b> i <b>zasięg</b> (98% domów, też „pustynie informacyjne"). Działa też cyfrowo.',
+   '<b>Badanie 253 stacji NPR:</b> główny problem to <b>za małe redakcje</b> (60% ma ≤10 osób). Ponad 90% chce większej roli.',
+   '<b>Skutek:</b> stacje są mało „lokalne" — ok. 2 h lokalnych wiadomości w 13-godzinnym oknie dnia (≤1 h przy małych zespołach); rzadziej relacjonują samorząd.',
+   '<b>Rozwiązanie</b> wymaga ok. <b>150 mln $/rok</b>, kierowanych do najuboższych społeczności, głównie z funduszy zewnętrznych.']},
+ {k:'social', ic:'📱', title:'Social Media vs News', sub:'Wiadomości znikają z wielkich platform', points:[
+   '90% brytyjskich redaktorów: Google i Meta to <b>egzystencjalne zagrożenie</b>; oparcie się na platformach jest ryzykowne, bo deprecjonują newsy.',
+   '<b>„Platformed publishing"</b> = wydawcy tracą kontrolę nad dystrybucją, bo publikują na platformach, których technologii, modelu i reguł nie kształtują.',
+   'Widoczność newsów na platformach <b>gwałtownie spada</b>: Meta kasuje zakładkę News, Threads unika twardych newsów, Google pokazuje ich mniej, X usunął nagłówki.',
+   'Niektórzy wydawcy <b>się wycofują</b> (NZ Stuff opuścił X poza pilnymi sprawami), by odzyskać kontrolę.',
+   '<b>Ryzyko dla demokracji:</b> 77% redaktorów uważa, że blokady newsów osłabią demokrację; pustkę wypełnia dezinformacja (np. Izrael–Gaza na X).',
+   '<b>Płatności:</b> Australia i Kanada zmusiły platformy do zapłaty (te odpowiedziały „blackoutami"); kwoty są dużo niższe niż szacowany dług (FB ~1,9 mld $, Google ~10–12 mld $) i raczej będą maleć.']},
+ {k:'sports', ic:'🎾', title:'Sports Journalism', sub:'Serena Williams wyciągnęła sport z „toy box"', points:[
+   '<b>Apolityczne korzenie:</b> dziennikarstwo sportowe powstało, gdy gazety goniły masową widownię; sport sprzedawał gazety; oparte na dostępie, więc reporterzy unikali krytyki.',
+   'Postrzegane jako redakcyjny <b>„toy box"</b> — niepoważne, nie „pies łańcuchowy" władzy.',
+   '<b>Serena Williams</b> (czarna kobieta w białym, patriarchalnym sporcie; aktywistka; otwarta o trudnościach) zmusiła reporterów, by wyszli poza „stick to sports".',
+   'Wczesne relacje <b>pomijały</b> rasizm i seksizm; skupiały się na jej ojcu, „stylu", modzie i tym, czy „psuje" kobiecy tenis.',
+   '<b>Rama „epizodyczna"</b> = izolowanie zdarzenia od jego głębszych przyczyn (Indian Wells 2001; Nassar jako „jedno zgniłe jabłko"; przemoc w NFL jako pojedyncze czyny).',
+   'Williams wymusiła tematy rasy, płci, opieki okołoporodowej czarnych kobiet i równości płac — gatunek porzuca „stick-to-sports".']},
+ {k:'war', ic:'🛰️', title:'War Journalism', sub:'Ginie ponad jeden dziennikarz dziennie', points:[
+   'Wg CPJ wojna Izrael–Gaza to <b>najbardziej śmiertelny</b> konflikt dla mediów od 1992 (≥39–41 zabitych w miesiąc; >1 dziennie).',
+   'Ofiary to głównie <b>palestyńscy</b> dziennikarze w izraelskich atakach; też 4 Izraelczyków (7.10) i operator z Bejrutu; są dowody na celowe atakowanie i nękanie.',
+   '<b>Prawo międzynarodowe:</b> walczący muszą traktować dziennikarzy jak cywilów i ich chronić; wojsko Izraela mówiło, że nie gwarantuje bezpieczeństwa.',
+   '<b>Wojna propagandowa:</b> narracje online kształtują poparcie → pomoc polityczną, finansową, militarną; stąd blackouty komunikacyjne.',
+   'Zabijanie/zastraszanie dziennikarzy zostawia pole propagandzie; dobre dziennikarstwo (rzetelność, niezależność, prawo do odpowiedzi) daje wiarygodną informację.',
+   '<b>Plan ONZ</b> „Safety of Journalists" (10 lat) nie działa; ok. 8 na 10 zabójstw dziennikarzy pozostaje niewyjaśnionych.']}
+];
+
+// ============ helpers ============
+const app=document.getElementById('app');
+const fx=document.getElementById('fx');
+const homebtn=document.getElementById('homebtn');
+homebtn.onclick=home;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function showHome(v){homebtn.style.display=v?'inline-block':'none';}
+
+// ===== ZAPIS POSTĘPU (lokalnie, w tej przeglądarce) =====
+const SKEY='studyhub_v1';
+let MEM_ONLY=false;
+let DB=(function(){try{const r=localStorage.getItem(SKEY);return r?JSON.parse(r):null}catch(e){MEM_ONLY=true;return null}})() || {current:'', users:{}};
+function blankUser(){return {known:{}, art:{}, newsroom:0, exam:null, first:Date.now(), visits:[]};}
+if(!DB.current){ DB.users['Gość']=DB.users['Gość']||blankUser(); DB.current='Gość'; }
+function persist(){ try{ localStorage.setItem(SKEY, JSON.stringify(DB)); }catch(e){ MEM_ONLY=true; } }
+function U(){ return DB.users[DB.current]; }
+function switchUser(name){ name=(name||'').trim()||'Gość'; if(!DB.users[name])DB.users[name]=blankUser(); DB.current=name; persist(); logVisit(true); }
+function resetUser(){ DB.users[DB.current]=blankUser(); persist(); }
+function markKnown(k){ const u=U(); if(u&&!u.known[k]){ u.known[k]=1; persist(); } }
+function knownCount(){ const u=U(); return u?Object.keys(u.known).length:0; }
+function setBestNewsroom(s){ const u=U(); if(u&&s>(u.newsroom||0)){u.newsroom=s; persist();} }
+function setExamBest(g,p){ const u=U(); if(u&&(!u.exam||p>u.exam.pct)){u.exam={grade:g,pct:p,when:Date.now()}; persist();} }
+function setArtBest(t,p){ const u=U(); if(u){u.art=u.art||{}; if(p>(u.art[t]||0)){u.art[t]=p; persist();}} }
+let _logged=false;
+function logVisit(force){ const u=U(); if(!u||(_logged&&!force))return; _logged=true; u.visits=u.visits||[]; u.visits.push(Date.now()); if(u.visits.length>300)u.visits=u.visits.slice(-300); persist(); }
+logVisit();
+
+// ============ HOME ============
+function home(){
+  showHome(false);
+  const u=U(), kc=knownCount(), tot=VOCAB.length;
+  const names=Object.keys(DB.users);
+  const arts=u?Object.values(u.art||{}).filter(x=>x>0).length:0;
+  const lastVisit=u&&u.visits&&u.visits.length?new Date(u.visits[u.visits.length-1]).toLocaleString('pl-PL'):'—';
+  app.innerHTML=`
+   <div class="profile">
+     <span class="who">👤</span>
+     <input id="uname" class="uname" value="${esc(DB.current)}" placeholder="Twoje imię (zapis postępu)">
+     <button id="usave" class="ubtn">Przełącz / zapisz</button>
+     ${names.length>1?`<select id="upick">${names.map(n=>`<option ${n===DB.current?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}
+     <button id="ureset" class="ubtn warnbtn">Reset</button>
+   </div>
+   <div class="hero">Learn it<br><span class="red">all.</span></div>
+   <div class="progress">
+     <div class="big"><b>${kc}</b><span>/ ${tot} opanowanych słówek</span></div>
+     <div class="pbar"><i style="width:${tot?kc/tot*100:0}%"></i></div>
+     <div class="pstats">
+       <span>Newsroom: <b>${u?u.newsroom||0:0}</b> pkt</span>
+       <span>Egzamin: <b>${u&&u.exam?u.exam.grade+' ('+u.exam.pct+'%)':'—'}</b></span>
+       <span>Artykuły: <b>${arts}/8</b></span>
+       <span>Wejścia: <b>${u&&u.visits?u.visits.length:0}</b></span>
+     </div>
+     <div class="note">Postęp zapisuje się <b>lokalnie w tej przeglądarce</b> dla profilu „${esc(DB.current)}". ${MEM_ONLY?'⚠ Ta przeglądarka blokuje zapis — postęp tylko na czas sesji.':'Ostatnie wejście: '+lastVisit+'.'}</div>
+   </div>
+   <p class="lede">Wybierz, od czego zaczynasz — wszystko liczy się do paska postępu powyżej.</p>
+   <div class="tiles">
+     <button class="tile" data-go="vocab"><span class="tag">290</span><div class="ic">📇</div><h3>Słówka</h3><p>Fiszki, quiz, lista i wpisywanie. Opanowane słówka zapisują się automatycznie.</p></button>
+     <button class="tile" data-go="articles"><span class="tag">8</span><div class="ic">📰</div><h3>Artykuły</h3><p>Przeczytaj kluczowe punkty każdego tekstu, a potem przećwicz dany temat.</p></button>
+     <button class="tile" data-go="newsroom"><span class="tag">48</span><div class="ic">🎮</div><h3>Newsroom Quiz</h3><p>Gra ze zrozumienia z 8 artykułów: punkty, seria, ranga, powtórka błędów.</p></button>
+     <button class="tile x" data-go="exam"><span class="tag">EXAM</span><div class="ic">🎓</div><h3>Egzamin próbny</h3><p>Losowy miks słówek i pytań z artykułów. Na koniec — Twoja ocena.</p></button>
+   </div>`;
+  app.querySelectorAll('.tile').forEach(t=>t.onclick=()=>({vocab,articles,newsroom,exam}[t.dataset.go])());
+  const nameInp=document.getElementById('uname');
+  document.getElementById('usave').onclick=()=>{ switchUser(nameInp.value); home(); };
+  nameInp.onkeydown=e=>{ if(e.key==='Enter'){ switchUser(nameInp.value); home(); } };
+  const pick=document.getElementById('upick'); if(pick)pick.onchange=()=>{ switchUser(pick.value); home(); };
+  document.getElementById('ureset').onclick=()=>{ if(confirm('Wyczyścić postęp profilu „'+DB.current+'"?')){ resetUser(); home(); } };
+}
+
+// ============ VOCAB ============
+let vmode='cards', vscope='all', vdir='td';
+function vocab(){
+  showHome(true);
+  const units=[...new Set(VOCAB.filter(d=>d.src==='gloss').map(d=>d.u))].sort((a,b)=>a-b);
+  const optsHtml='<option value="all">Wszystko — oba zestawy</option>'
+    +'<option value="gloss">📺 News &amp; Media (U1–15)</option>'
+    +units.map(u=>`<option value="u${u}">&nbsp;&nbsp;&nbsp;Unit ${u}</option>`).join('')
+    +'<option value="spec">💬 Social Communication</option>';
+  app.innerHTML=`
+   <div class="controls">
+     <div class="tabs">
+       <button class="stab" data-m="cards">Fiszki</button>
+       <button class="stab" data-m="quiz">Quiz</button>
+       <button class="stab" data-m="list">Lista</button>
+       <button class="stab" data-m="type">Wpisz</button>
+     </div>
+     <select id="vscope">${optsHtml}</select>
+     <select id="vdir"><option value="td">Słowo → definicja</option><option value="dt">Definicja → słowo</option></select>
+     <span class="count" id="vcount"></span>
+   </div>
+   <div class="ticker"><i id="vbar"></i></div>
+   <div id="vview"></div>`;
+  const sc=document.getElementById('vscope'); sc.value=vscope; sc.onchange=()=>{vscope=sc.value; vrebuild();};
+  const dr=document.getElementById('vdir'); dr.value=vdir; dr.onchange=()=>{vdir=dr.value; vrebuild();};
+  app.querySelectorAll('.stab').forEach(t=>{t.classList.toggle('on',t.dataset.m===vmode); t.onclick=()=>{vmode=t.dataset.m; app.querySelectorAll('.stab').forEach(x=>x.classList.toggle('on',x===t)); vrebuild();};});
+  vrebuild();
+}
+function vpool(){
+  if(vscope==='gloss')return VOCAB.filter(d=>d.src==='gloss');
+  if(vscope==='spec')return VOCAB.filter(d=>d.src==='spec');
+  if(vscope[0]==='u')return VOCAB.filter(d=>d.src==='gloss'&&d.u==vscope.slice(1));
+  return VOCAB;
+}
+function badge(w){return w.src==='spec'?'SC':'U'+w.u;}
+let deck=[],ci=0,flipped=false,known=new Set();
+function vrebuild(){
+  const bar=document.getElementById('vbar');
+  if(vmode==='cards'){deck=shuffle(vpool());ci=0;flipped=false;known=new Set(); renderCards();}
+  else if(vmode==='quiz'){ if(bar)bar.style.width='0'; runQuiz(vocabQs(vpool(),12,vdir),{label:'Słówka — quiz', back:vocab, mount:'vview', rank:true}); }
+  else if(vmode==='list'){ if(bar)bar.style.width='0'; renderList(); }
+  else { if(bar)bar.style.width='0'; startType(); }
+}
+function renderCards(){
+  const view=document.getElementById('vview'), bar=document.getElementById('vbar'), cnt=document.getElementById('vcount');
+  cnt.textContent=`${Math.min(ci+1,deck.length)} / ${deck.length} · znam: ${known.size}`;
+  if(bar)bar.style.width=(deck.length?known.size/deck.length*100:0)+'%';
+  if(deck.length&&known.size>=deck.length){
+    view.innerHTML=`<div class="end" style="padding:30px 0"><div class="rank" style="font-size:30px">Gotowe! 🎉</div><p class="lede" style="margin:8px auto 18px">Przerobiłaś cały zestaw (${deck.length}).</p><div class="deck-nav"><button class="btn know" id="rs">Tasuj od nowa</button></div></div>`;
+    document.getElementById('rs').onclick=()=>{deck=shuffle(deck);ci=0;flipped=false;known=new Set();renderCards();}; return;
+  }
+  while(known.has(ci))ci=(ci+1)%deck.length;
+  const w=deck[ci];
+  const setLbl=w.src==='spec'?'SOCIAL COMM':'GLOSSARY';
+  const posF=w.p?`<div class="pos">${esc(w.p)}</div>`:'';
+  const posB=w.p?` <span style="color:var(--cink2);font-weight:400;font-size:14px;font-style:italic">${esc(w.p)}</span>`:'';
+  const front=vdir==='td'
+    ? `<span class="lt">${setLbl} <span class="u">· ${badge(w)}</span></span><div class="term">${esc(w.t)}</div>${posF}<div class="hint">stuknij, by odsłonić definicję ↻</div>`
+    : `<span class="lt">DEFINICJA <span class="u">· ${badge(w)}</span></span><div class="term" style="font-size:clamp(17px,3.8vw,24px);font-family:Inter;font-weight:600;line-height:1.4;text-transform:none">${esc(w.d)}</div><div class="hint">stuknij, by odsłonić słowo ↻</div>`;
+  const back=vdir==='td'
+    ? `<span class="lt">DEFINICJA</span><div class="def">${esc(w.d)}</div><div class="bterm">${esc(w.t)}${posB}</div>`
+    : `<span class="lt">SŁOWO</span><div class="def" style="margin-bottom:auto"></div><div class="term" style="margin:auto 0">${esc(w.t)}</div>${posF}`;
+  view.innerHTML=`<div class="stage"><div class="card ${flipped?'flip':''}" id="card"><div class="face">${front}</div><div class="face back2">${back}</div></div></div>
+    <div class="deck-nav"><button class="btn again" id="again">Powtórz</button><button class="btn ghost" id="flip">Obróć ↻</button><button class="btn know" id="kn">Umiem ✓</button></div>`;
+  const card=document.getElementById('card');
+  const flip=()=>{flipped=!flipped;card.classList.toggle('flip');};
+  card.onclick=flip; document.getElementById('flip').onclick=e=>{e.stopPropagation();flip();};
+  document.getElementById('kn').onclick=()=>{known.add(ci);markKnown(w.src+':'+w.t);adv();};
+  document.getElementById('again').onclick=adv;
+  function adv(){flipped=false;for(let k=0;k<deck.length;k++){let n=(ci+1+k)%deck.length;if(!known.has(n)){ci=n;break;}}renderCards();}
+}
+function renderList(){
+  const view=document.getElementById('vview'), cnt=document.getElementById('vcount');
+  const q=(document.getElementById('vq')?.value||'').trim().toLowerCase();
+  let items=vpool(); if(q)items=items.filter(d=>d.t.toLowerCase().includes(q)||d.d.toLowerCase().includes(q));
+  items=items.slice().sort((a,b)=>a.t.localeCompare(b.t));
+  cnt.textContent=`${items.length} słów`;
+  view.innerHTML=`<input class="search" id="vq" placeholder="Szukaj słowa lub definicji…" value="${esc(q)}">
+    <div>${items.length?items.map(d=>`<div class="row"><div class="rt">${esc(d.t)} <span class="u${d.src==='spec'?' sc':''}">${badge(d)}</span>${d.p?` <span class="p">${esc(d.p)}</span>`:''}</div><div class="rd">${esc(d.d)}</div></div>`).join(''):'<div class="empty">Brak wyników</div>'}</div>`;
+  const inp=document.getElementById('vq');
+  inp.oninput=()=>{const pos=inp.selectionStart;renderList();const n=document.getElementById('vq');n.focus();n.setSelectionRange(pos,pos);};
+}
+
+// ----- TYPE MODE: polska definicja + zdanie z luką -> wpisz słowo po angielsku -----
+let TT={};
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2019']/g,'').replace(/[\/-]/g,' ').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();}
+function answersFor(term){
+  const set=new Set([norm(term)]);
+  const m=term.match(/\(([^)]*)\)/);
+  if(m){ set.add(norm(term.replace(/\s*\([^)]*\)\s*/,' '))); set.add(norm(m[1])); }
+  if(/^the\s+/i.test(term)) set.add(norm(term.replace(/^the\s+/i,'')));
+  return set;
+}
+function makeCloze(term,def){
+  const i=def.toLowerCase().indexOf(term.toLowerCase());
+  if(i>=0) return def.slice(0,i)+'\u0001'+def.slice(i+term.length);
+  return '\u0001 \u2014 '+def;
+}
+function startType(custom){
+  const pool = custom || vpool();
+  TT={queue:shuffle(pool), i:0, score:0, streak:0, best:0, correct:0, wrong:[], answered:false, srcPool:pool};
+  renderType();
+}
+function renderType(){
+  const host=document.getElementById('vview'); if(!host)return;
+  const bar=document.getElementById('vbar'), cnt=document.getElementById('vcount'), n=TT.queue.length;
+  if(TT.i>=n) return endType();
+  const w=TT.queue[TT.i];
+  if(cnt)cnt.textContent=`${TT.i+1} / ${n} \u00b7 trafień: ${TT.correct}`;
+  if(bar)bar.style.width=(TT.i/n*100)+'%';
+  const cloze=esc(makeCloze(w.t,w.d)).replace('\u0001','<span class="blank" id="blank">______</span>');
+  const pl=PL[w.t]||w.d;
+  host.innerHTML=`
+   <div class="hud"><div class="stat"><div class="n" id="score">${TT.score}</div><div class="l">Punkty</div></div>
+     <div class="streak ${TT.streak>=3?'hot':''}"><span class="fire">🔥</span><span id="streakn">${TT.streak}</span></div></div>
+   <div class="prog"><div class="track"><i style="width:${TT.i/n*100}%"></i></div><div class="cnt">${TT.i+1} / ${n}</div></div>
+   <div class="qcard">
+     <span class="tpill">${badge(w)} \u00b7 WPISZ</span>
+     <div class="plclue"><span class="lab">PL</span><span>${esc(pl)}</span></div>
+     <div class="clozebox">${cloze}</div>
+     <input class="tinput" id="tin" placeholder="wpisz słowo po angielsku…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+     <div class="deck-nav" id="tbtns" style="margin-top:10px"><button class="btn ghost" id="hint">Podpowiedź</button><button class="btn know" id="check" style="flex:1">Sprawdź ✓</button></div>
+     <div id="fb"></div>
+   </div>
+   <button class="quit" id="quit">✕ Zakończ</button>`;
+  const inp=document.getElementById('tin'); inp.focus();
+  document.getElementById('check').onclick=checkType;
+  document.getElementById('hint').onclick=()=>{const b=document.getElementById('blank'); if(b){const t=w.t; b.textContent=t[0]+'·'.repeat(Math.max(0,t.replace(/\s/g,'').length-1));} inp.focus();};
+  document.getElementById('quit').onclick=endType;
+  inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); TT.answered?nextType():checkType(); } };
+  TT.answered=false;
+}
+function checkType(){
+  if(TT.answered)return;
+  const w=TT.queue[TT.i], inp=document.getElementById('tin');
+  if(!inp.value.trim()){ inp.focus(); return; }
+  const ok=answersFor(w.t).has(norm(inp.value));
+  TT.answered=true; inp.disabled=true; inp.classList.add(ok?'ok':'no');
+  const b=document.getElementById('blank'); if(b){b.textContent=w.t; b.style.color=ok?'var(--signal)':'var(--live)';}
+  if(ok){ TT.correct++; TT.streak++; TT.best=Math.max(TT.best,TT.streak); const g=100+(TT.streak-1)*25; TT.score+=g; markKnown(w.src+':'+w.t); typeScore(g); burst(); }
+  else { TT.streak=0; TT.wrong.push(w); }
+  const sn=document.getElementById('streakn'); if(sn){sn.textContent=TT.streak; sn.closest('.streak').classList.toggle('hot',TT.streak>=3);}
+  document.getElementById('tbtns').style.display='none';
+  document.getElementById('fb').innerHTML=`
+    <div class="feedback ${ok?'ok':'no'}">
+      <div class="verdict">${ok?'✓ Dobrze':'✗ Niepoprawnie'} &nbsp;\u00b7&nbsp; <span style="color:var(--ink);font-size:16px;letter-spacing:0;text-transform:none">${esc(w.t)}</span>${w.p?` <span style="color:var(--muted);font-size:12px;font-style:italic">${esc(w.p)}</span>`:''}</div>
+      <div class="exp">${esc(w.d)}</div>
+    </div>
+    <button class="next" id="next">${TT.i+1<TT.queue.length?'Dalej →':'Wynik →'}</button>`;
+  const nx=document.getElementById('next'); nx.onclick=nextType; nx.focus();
+}
+function typeScore(g){
+  const el=document.getElementById('score'); if(!el)return; el.textContent=TT.score;
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  const r=el.getBoundingClientRect(), sp=document.createElement('div'); sp.className='scorepop'; sp.textContent='+'+g;
+  sp.style.left=(r.left+r.width+8)+'px'; sp.style.top=r.top+'px'; fx.appendChild(sp); setTimeout(()=>sp.remove(),900);
+}
+function nextType(){ TT.i++; renderType(); }
+function endType(){
+  const host=document.getElementById('vview'); if(!host)return;
+  const ans=TT.correct+TT.wrong.length, acc=ans?TT.correct/ans:0, r=RANKS.find(x=>acc>=x.min);
+  host.innerHTML=`<div class="end" style="padding:18px 0">
+     <div class="rankline">★ Wpisywanie ★</div><div class="rank">${r.name}</div>
+     <div class="scorebig" style="margin-top:8px">${TT.score}</div><div class="scoresub">punktów</div>
+     <div class="meta"><div><div class="n">${TT.correct}/${ans}</div><div class="l">trafień</div></div>
+       <div><div class="n">${Math.round(acc*100)}%</div><div class="l">celność</div></div>
+       <div><div class="n">${TT.best}🔥</div><div class="l">seria</div></div></div>
+     <div class="endbtns">
+       ${TT.wrong.length?`<button class="warn" id="redo">↺ Powtórz błędne (${[...new Set(TT.wrong)].length})</button>`:''}
+       <button class="primary" id="again">▶ Jeszcze raz</button>
+       <button id="exit">← Słówka</button></div></div>`;
+  if(TT.wrong.length)document.getElementById('redo').onclick=()=>startType([...new Set(TT.wrong)]);
+  document.getElementById('again').onclick=()=>startType(TT.srcPool);
+  document.getElementById('exit').onclick=()=>{vmode='cards'; vocab();};
+}
+// vocab MCQ generator
+function vocabQs(pool,n,dir){
+  const picks=shuffle(pool).slice(0,n);
+  return picks.map(w=>{
+    const field=dir==='dt'?'t':'d';
+    const seen=new Set([w[field]]); const distract=[];
+    for(const x of shuffle(VOCAB)){ if(distract.length>=3)break; if(x===w)continue; if(seen.has(x[field]))continue; seen.add(x[field]); distract.push(x); }
+    if(dir==='dt') return {t:'vocab', kind:'def', q:`Które słowo pasuje do tej definicji?`, qd:w.d, a:[w.t,...distract.map(x=>x.t)], e:`${w.t} — ${w.d}`, vk:w.src+':'+w.t};
+    return {t:'vocab', kind:'term', q:`Co oznacza: „${w.t}”?`, a:[w.d,...distract.map(x=>x.d)], e:`${w.t} — ${w.d}`, vk:w.src+':'+w.t};
+  });
+}
+
+// ============ ARTICLES ============
+function articles(){
+  showHome(true);
+  app.innerHTML=`<h2 style="font-family:Oswald;text-transform:uppercase;letter-spacing:.03em;font-size:22px;margin:2px 0 14px">Artykuły — przeczytaj i ucz się</h2>
+   <div class="alist">${ARTICLES.map(a=>`<button class="acard" data-k="${a.k}"><span class="ai">${a.ic}</span><span><span class="at">${esc(a.title)}</span><span class="as">${esc(a.sub)}</span></span><span class="ar">›</span></button>`).join('')}</div>`;
+  app.querySelectorAll('.acard').forEach(b=>b.onclick=()=>article(b.dataset.k));
+}
+function article(k){
+  showHome(true);
+  const a=ARTICLES.find(x=>x.k===k);
+  app.innerHTML=`<div class="read">
+     <button class="back" style="margin:0 0 14px" id="ab">← Wszystkie artykuły</button>
+     <div class="tpill">${esc(TOPICS[k]||a.title)}</div>
+     <h2>${a.ic} ${esc(a.title)}</h2>
+     ${a.points.map(p=>`<div class="pt"><span class="dot"></span><p>${p}</p></div>`).join('')}
+     <div class="practice">
+       <button class="p1" id="pq">🎮 Przećwicz ten temat (6 pytań)</button>
+       <button class="p2" id="pn">Następny artykuł →</button>
+     </div>
+   </div>`;
+  document.getElementById('ab').onclick=articles;
+  document.getElementById('pq').onclick=()=>runQuiz(ARTQ.filter(q=>q.t===k),{label:a.title, back:()=>article(k), rank:true});
+  const idx=ARTICLES.findIndex(x=>x.k===k); const nx=ARTICLES[(idx+1)%ARTICLES.length];
+  document.getElementById('pn').onclick=()=>article(nx.k);
+}
+
+// ============ NEWSROOM (article quiz config) ============
+let ncfg={scope:'all',len:8,timed:false};
+function newsroom(){
+  showHome(true);
+  const opts=Object.entries(TOPICS).filter(([k])=>k!=='vocab').map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  app.innerHTML=`
+   <h2 style="font-family:Oswald;text-transform:uppercase;letter-spacing:.03em;font-size:22px;margin:2px 0 6px">Newsroom Quiz</h2>
+   <p class="lede" style="margin-bottom:20px">Pytania ze zrozumienia z 8 artykułów. Buduj serię, awansuj w randze i na końcu powtórz to, co pomyliłaś.</p>
+   <div class="field"><label>Temat</label><select id="nscope"><option value="all">🎲 Wszystkie tematy (mix)</option>${opts}</select></div>
+   <div class="field"><label>Liczba pytań</label><div class="chips" id="nlens">
+     <button class="chip" data-len="8">8</button><button class="chip" data-len="16">16</button><button class="chip" data-len="0">Wszystkie</button></div></div>
+   <div class="field"><div class="toggle" id="ntimed"><div class="sw"></div><div class="tx"><b>Tryb na czas</b><small>20 s na pytanie — szybciej = więcej punktów</small></div></div></div>
+   <button class="go" id="ngo">▶ Start</button>`;
+  const sc=document.getElementById('nscope'); sc.value=ncfg.scope; sc.onchange=()=>{ncfg.scope=sc.value; syncN();};
+  function syncN(){const max=ncfg.scope==='all'?ARTQ.length:ARTQ.filter(x=>x.t===ncfg.scope).length;
+    app.querySelectorAll('#nlens .chip').forEach(c=>{const v=+c.dataset.len; c.classList.toggle('on',v===ncfg.len); c.style.display=(v!==0&&v>max)?'none':'';});}
+  document.getElementById('nlens').onclick=e=>{const b=e.target.closest('.chip'); if(b){ncfg.len=+b.dataset.len; syncN();}};
+  const tg=document.getElementById('ntimed'); tg.classList.toggle('on',ncfg.timed); tg.onclick=()=>{ncfg.timed=!ncfg.timed; tg.classList.toggle('on',ncfg.timed);};
+  document.getElementById('ngo').onclick=()=>{
+    let bank=ncfg.scope==='all'?ARTQ:ARTQ.filter(x=>x.t===ncfg.scope); bank=shuffle(bank); if(ncfg.len>0)bank=bank.slice(0,ncfg.len);
+    runQuiz(bank,{label:'Newsroom', back:newsroom, rank:true, timed:ncfg.timed});
+  };
+  syncN();
+}
+
+// ============ EXAM (mixed) ============
+let ecfg={scope:'both',len:20,timed:false};
+function exam(){
+  showHome(true);
+  app.innerHTML=`
+   <h2 style="font-family:Oswald;text-transform:uppercase;letter-spacing:.03em;font-size:22px;margin:2px 0 6px">🎓 Egzamin próbny</h2>
+   <p class="lede" style="margin-bottom:20px">Losowy zestaw z całego materiału. Po wszystkim dostaniesz ocenę i rozbicie na słówka i artykuły. Bez podpowiedzi po drodze — jak na prawdziwym teście (wyjaśnienia i tak zobaczysz).</p>
+   <div class="field"><label>Zakres</label><select id="escope">
+     <option value="both">Wszystko (słówka + artykuły)</option>
+     <option value="vocab">Tylko słówka</option>
+     <option value="art">Tylko artykuły</option></select></div>
+   <div class="field"><label>Liczba pytań</label><div class="chips" id="elens">
+     <button class="chip" data-len="10">10</button><button class="chip" data-len="20">20</button><button class="chip" data-len="30">30</button></div></div>
+   <div class="field"><div class="toggle" id="etimed"><div class="sw"></div><div class="tx"><b>Tryb na czas</b><small>20 s na pytanie</small></div></div></div>
+   <button class="go" id="ego">▶ Rozpocznij egzamin</button>`;
+  const sc=document.getElementById('escope'); sc.value=ecfg.scope; sc.onchange=()=>ecfg.scope=sc.value;
+  function syncE(){app.querySelectorAll('#elens .chip').forEach(c=>c.classList.toggle('on',+c.dataset.len===ecfg.len));}
+  document.getElementById('elens').onclick=e=>{const b=e.target.closest('.chip'); if(b){ecfg.len=+b.dataset.len; syncE();}};
+  const tg=document.getElementById('etimed'); tg.classList.toggle('on',ecfg.timed); tg.onclick=()=>{ecfg.timed=!ecfg.timed; tg.classList.toggle('on',ecfg.timed);};
+  document.getElementById('ego').onclick=()=>{
+    const n=ecfg.len; let items=[];
+    if(ecfg.scope==='vocab') items=vocabQs(VOCAB, n, Math.random()<0.5?'dt':'td');
+    else if(ecfg.scope==='art') items=shuffle(ARTQ).slice(0,n);
+    else {
+      const nv=Math.round(n*0.5), na=n-nv;
+      items=[...vocabQs(VOCAB,nv,'dt'), ...shuffle(ARTQ).slice(0,na)];
+    }
+    items=shuffle(items);
+    runQuiz(items,{label:'Egzamin', back:exam, exam:true, timed:ecfg.timed});
+  };
+  syncE();
+}
+
+// ============ UNIFIED QUIZ ENGINE ============
+let S={};
+function runQuiz(items, opts){
+  opts=opts||{};
+  showHome(true);
+  const norm=items.map(it=>{
+    let o = it.opts ? it.opts.slice() : it.a.map((txt,i)=>({txt,correct:i===0}));
+    return {t:it.t, q:it.q, qd:it.qd||null, e:it.e, vk:it.vk||null, opts:shuffle(o)};
+  });
+  S={queue:norm, i:0, score:0, streak:0, best:0, correct:0, wrong:[], answered:false,
+     timed:!!opts.timed, opts, srcItems:items};
+  if(!norm.length){ app.innerHTML=`<div class="empty">Brak pytań w tym zakresie.</div>`; return; }
+  playQ();
+}
+function mount(){ return S.opts.mount ? document.getElementById(S.opts.mount) : app; }
+function playQ(){
+  clearInterval(S.tick);
+  const it=S.queue[S.i], n=S.queue.length, hot=S.streak>=3;
+  const host=mount();
+  host.innerHTML=`
+   <div class="hud"><div class="stat"><div class="n" id="score">${S.score}</div><div class="l">Punkty</div></div>
+     <div class="streak ${hot?'hot':''}"><span class="fire">🔥</span><span id="streakn">${S.streak}</span></div></div>
+   ${S.timed?`<div class="timer" id="timer"><i id="timerbar"></i></div>`:''}
+   <div class="prog"><div class="track"><i style="width:${S.i/n*100}%"></i></div><div class="cnt">${S.i+1} / ${n}</div></div>
+   <div class="qcard">
+     <span class="tpill">${esc(TOPICS[it.t]||it.t)}</span>
+     <div class="q">${esc(it.q)}${it.qd?`<span class="qd">${esc(it.qd)}</span>`:''}</div>
+     <div class="opts" id="opts">${it.opts.map((o,idx)=>`<button class="opt" data-i="${idx}"><span class="key">${idx+1}</span><span>${esc(o.txt)}</span></button>`).join('')}</div>
+     <div id="fb"></div>
+   </div>
+   <button class="quit" id="quit">✕ Zakończ</button>`;
+  document.getElementById('opts').onclick=e=>{const b=e.target.closest('.opt'); if(b)choose(+b.dataset.i,b);};
+  document.getElementById('quit').onclick=results;
+  S.answered=false;
+  if(S.timed)startTimer(20);
+}
+function startTimer(secs){
+  const bar=document.getElementById('timerbar'), wrap=document.getElementById('timer'), t0=performance.now();
+  S.tick=setInterval(()=>{const left=Math.max(0,secs*1000-(performance.now()-t0)); S.timeLeft=left; const f=left/(secs*1000);
+    if(bar)bar.style.width=f*100+'%'; if(wrap)wrap.classList.toggle('warn',f<0.3);
+    if(left<=0){clearInterval(S.tick); if(!S.answered)timeUp();}},50);
+}
+function timeUp(){
+  const it=S.queue[S.i]; S.answered=true;
+  document.querySelectorAll('.opt').forEach(o=>{o.disabled=true; if(it.opts[+o.dataset.i].correct)o.classList.add('right'); else o.classList.add('dim');});
+  S.streak=0; S.wrong.push(it); bumpStreak(); feedback(false,it,'⏱ Czas minął.');
+}
+function choose(idx,btn){
+  if(S.answered)return; S.answered=true; clearInterval(S.tick);
+  const it=S.queue[S.i], picked=it.opts[idx];
+  document.querySelectorAll('.opt').forEach(o=>{o.disabled=true; const oo=it.opts[+o.dataset.i];
+    if(oo.correct)o.classList.add('right'); else if(o===btn)o.classList.add('wrong'); else o.classList.add('dim');});
+  if(picked.correct){
+    S.correct++; S.streak++; S.best=Math.max(S.best,S.streak);
+    if(it.vk)markKnown(it.vk);
+    let g=100+(S.streak-1)*25; if(S.timed)g+=Math.round((S.timeLeft/20000)*100); S.score+=g;
+    animateScore(g); bumpStreak(); burst(); feedback(true,it,`+${g} pkt${S.streak>=3?` · seria ×${S.streak} 🔥`:''}`);
+  }else{ btn.classList.add('shake'); S.streak=0; S.wrong.push(it); bumpStreak(); feedback(false,it,''); }
+}
+function feedback(ok,it,extra){
+  document.getElementById('fb').innerHTML=`
+    <div class="feedback ${ok?'ok':'no'}">
+      <div class="verdict">${ok?'✓ Dobrze':'✗ Niepoprawnie'}${extra?` &nbsp;·&nbsp; <span style="color:var(--muted);font-size:13px;letter-spacing:0;text-transform:none">${esc(extra)}</span>`:''}</div>
+      <div class="exp">${ok?'':'<b>Poprawna odpowiedź</b> jest na zielono. '}${esc(it.e)}</div>
+    </div>
+    <button class="next" id="next">${S.i+1<S.queue.length?'Dalej →':'Wynik →'}</button>`;
+  document.getElementById('next').onclick=()=>{S.i++; if(S.i<S.queue.length)playQ(); else results();};
+}
+function animateScore(g){
+  const el=document.getElementById('score'); if(!el)return;
+  const start=S.score-g, dur=450, t0=performance.now();
+  (function step(now){const p=Math.min(1,(now-t0)/dur); el.textContent=Math.round(start+g*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(step);})(t0);
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  const r=el.getBoundingClientRect(), sp=document.createElement('div'); sp.className='scorepop'; sp.textContent='+'+g;
+  sp.style.left=(r.left+r.width+8)+'px'; sp.style.top=r.top+'px'; fx.appendChild(sp); setTimeout(()=>sp.remove(),900);
+}
+function bumpStreak(){const n=document.getElementById('streakn'); if(n)n.textContent=S.streak; const w=n&&n.closest('.streak'); if(w)w.classList.toggle('hot',S.streak>=3);}
+function burst(){const cs=['#39d98a','#f5a623','#e8332f','#8a6dff','#eef2f6'];
+  for(let i=0;i<16;i++){const c=document.createElement('div'); c.className='confetti'; c.style.left=(40+Math.random()*20)+'%'; c.style.top='30%';
+    c.style.background=cs[i%cs.length]; c.style.transform=`translateX(${(Math.random()*2-1)*180}px)`;
+    c.style.animation=`fall ${0.7+Math.random()*0.5}s ease-out forwards`; c.style.animationDelay=(Math.random()*0.1)+'s';
+    fx.appendChild(c); setTimeout(()=>c.remove(),1300);}}
+
+const RANKS=[
+ {min:1.0,name:'PULITZER WINNER',line:'Bezbłędnie. Reszta świata może się uczyć od Ciebie.'},
+ {min:0.85,name:'EDITOR-IN-CHIEF',line:'Redaktorka naczelna — panujesz nad materiałem.'},
+ {min:0.7,name:'EDITOR',line:'Redaktorka — solidnie, jeszcze trochę szlifu.'},
+ {min:0.5,name:'REPORTER',line:'Reporterka — podstawy masz, czas pogłębić.'},
+ {min:0,name:'INTERN',line:'Stażystka — wróć do materiału i spróbuj ponownie.'}];
+function grade(p){ if(p>=0.9)return['5','bdb']; if(p>=0.75)return['4','db']; if(p>=0.6)return['3','dst']; if(p>=0.5)return['2','dop']; return['1','ndst']; }
+
+function results(){
+  clearInterval(S.tick);
+  const acc=S.correct/Math.max(1,(S.correct+S.wrong.length));
+  const answered=S.queue.slice(0, S.i + (S.answered?1:0));
+  const wrongSet=new Set(S.wrong);
+  const byTopic={};
+  answered.forEach(q=>{const k=q.t; byTopic[k]=byTopic[k]||{c:0,n:0}; byTopic[k].n++; if(!wrongSet.has(q))byTopic[k].c++;});
+  const breakdown=Object.entries(byTopic).map(([k,v])=>{const pc=Math.round(v.c/v.n*100);
+    const col=pc>=70?'var(--signal)':pc>=40?'var(--amber)':'var(--live)';
+    return `<div class="brow"><span class="nm">${esc(TOPICS[k]||k)}</span><span class="tb"><i style="width:${pc}%;background:${col}"></i></span><span class="pc">${pc}%</span></div>`;}).join('');
+  Object.keys(byTopic).forEach(k=>{ if(k!=='vocab'){ const v=byTopic[k]; setArtBest(k, Math.round(v.c/v.n*100)); } });
+  if(S.opts.exam){ const gg=grade(acc); setExamBest(gg[0], Math.round(acc*100)); } else { setBestNewsroom(S.score); }
+  let head;
+  if(S.opts.exam){ const [g,lab]=grade(acc);
+    head=`<div class="rankline">★ Ocena ★</div><div class="rank" style="font-size:clamp(40px,12vw,80px)">${g}</div><div class="scoresub">${lab} · ${Math.round(acc*100)}%</div>`;
+  } else { const r=RANKS.find(x=>acc>=x.min);
+    head=`<div class="rankline">★ Twoja ranga ★</div><div class="rank">${r.name}</div><div class="scorebig" style="margin-top:8px">${S.score}</div><div class="scoresub">punktów</div>`;
+  }
+  const host=mount();
+  host.innerHTML=`<div class="end">
+     ${head}
+     <div class="meta">
+       <div><div class="n">${S.correct}/${S.correct+S.wrong.length}</div><div class="l">trafień</div></div>
+       <div><div class="n">${Math.round(acc*100)}%</div><div class="l">celność</div></div>
+       <div><div class="n">${S.best}🔥</div><div class="l">seria</div></div>
+     </div>
+     ${S.opts.exam?'':`<p class="lede" style="margin:0 auto 20px">${RANKS.find(x=>acc>=x.min).line}</p>`}
+     ${breakdown?`<div class="break"><h3>Wyniki wg ${S.opts.exam?'kategorii':'tematu'}</h3>${breakdown}</div>`:''}
+     <div class="endbtns">
+       ${S.wrong.length?`<button class="warn" id="redo">↺ Powtórz błędne (${[...new Set(S.wrong)].length})</button>`:''}
+       <button class="primary" id="again">▶ Jeszcze raz</button>
+       <button id="exit">${S.opts.back?'← Wróć':'← Menu'}</button>
+     </div>
+   </div>`;
+  if(S.wrong.length)document.getElementById('redo').onclick=()=>runQuiz([...new Set(S.wrong)].map(w=>({t:w.t,q:w.q,qd:w.qd,e:w.e,opts:w.opts})), S.opts);
+  document.getElementById('again').onclick=()=>runQuiz(S.srcItems, S.opts);
+  document.getElementById('exit').onclick=()=>{ if(S.opts.mount){ ({cards:renderCards,quiz:vrebuild,list:renderList,type:startType}[vmode]||vrebuild)(); } else (S.opts.back||home)(); };
+}
+
+// keyboard
+document.addEventListener('keydown',e=>{
+  if(S.queue && !S.answered && /^[1-4]$/.test(e.key)){const b=document.querySelector(`.opt[data-i="${+e.key-1}"]`); if(b)b.click();}
+  if(e.key==='Enter'){const nx=document.getElementById('next'); if(nx){nx.click(); return;} const go=document.querySelector('.go'); if(go)go.click();}
+});
+
+home();
+</script>
+</body>
+</html>
